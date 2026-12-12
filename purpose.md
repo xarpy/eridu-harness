@@ -35,7 +35,7 @@ Organizar agents, skills, constitution, contracts, segurança e processo em `eri
 
 Gate: um colaborador identifica sem ambiguidade a fonte canônica e `npm run validate` passa.
 
-### 2. Completar o adapter GitHub Copilot
+### 2. Completar o adapter GitHub Copilot — em andamento
 
 Definir contrato, comandos de instalação/atualização/diagnóstico/remoção, materialização para VS Code/Copilot e validação supervisionada.
 
@@ -65,4 +65,4 @@ Versionamento, release notes, política de compatibilidade, contribuição, supo
 
 ## Próxima etapa
 
-Etapa 2: contrato e implementação do adapter GitHub Copilot definitivo. A Etapa 1 foi concluída com o núcleo Eridu consolidado, validação local e remota aprovada e commit inicial reconstruído.
+Etapa 2: a implementação automatizada do adapter Copilot v0.1 está concluída. O próximo gate é a instalação supervisionada e validação comportamental no VS Code/Copilot. A Etapa 1 foi concluída com o núcleo Eridu consolidado, validação local e remota aprovada e commit inicial reconstruído.

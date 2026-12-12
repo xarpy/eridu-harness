@@ -17,6 +17,7 @@ eridu/
 └── role-prompting.md
 evals/                    catálogo e fixtures de avaliação host-neutral
 tooling/                  checks e validadores locais
+adapters/copilot/         projeção nativa para o GitHub Copilot
 validation/               estado de validação do produto e dos adapters
 ```
 
@@ -51,4 +52,4 @@ Cada integração de host é uma fase independente e só é promovida após vali
 4. Cursor;
 5. portabilidade multi-host.
 
-O adapter definitivo do Copilot ainda será criado. O adapter do Codex permanece fora do escopo desta fase.
+O adapter Copilot v0.1.0 já possui `install`, `update`, `doctor` e `uninstall`, com proteção de ownership e drift. Sua validação automatizada está concluída; descoberta e comportamento no VS Code/Copilot ainda precisam do teste supervisionado no host real. O adapter do Codex permanece fora do escopo desta fase.

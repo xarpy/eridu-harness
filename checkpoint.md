@@ -21,7 +21,11 @@ Data: 2026-12-12
 
 ## Próximo trabalho
 
-Definir o contrato do adapter Copilot definitivo e seus gates de instalação, atualização, diagnóstico, remoção e validação supervisionada.
+O adapter Copilot v0.1 implementa instalação, atualização, diagnóstico e remoção nos escopos `user` e `workspace`. Testes temporários validam 17 artefatos gerenciados, hashes, colisões, drift, transação e preservação de arquivos de terceiros.
+
+Próximo gate: instalar de forma supervisionada no escopo escolhido, confirmar descoberta no VS Code/Copilot e executar o teste comportamental de Enki, skills, delegação e decisão humana.
+
+Instalação de usuário concluída no diretório nativo do Copilot: 17 arquivos gerenciados e `doctor` healthy. A descoberta visual no VS Code continua pendente conforme `validation/copilot-v010-host-runbook.md`.
 
 ## Critério para encerrar esta etapa
 

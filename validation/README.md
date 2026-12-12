@@ -8,5 +8,7 @@ Os pilotos exploratórios do Copilot cumpriram sua função durante a concepçã
 
 - núcleo Eridu validado localmente;
 - nenhuma referência a sistemas anteriores;
-- adapter Copilot de produto ainda pendente;
+- adapter Copilot v0.1 implementado e aprovado nos testes locais;
+- instalação de usuário concluída com `doctor` healthy;
+- descoberta e comportamento no VS Code/Copilot ainda pendentes conforme `copilot-v010-host-runbook.md`;
 - adapters Codex, Claude Code e Cursor não iniciados.

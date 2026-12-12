@@ -60,6 +60,12 @@ Os pilotos supervisionados demonstraram sinais úteis do fluxo Eridu no Copilot,
 
 O repositório canônico é `xarpy/eridu-harness`, inicialmente privado. O commit raiz foi substituído e contém somente o Eridu.
 
+### ERIDU-013 — Contrato inicial do adapter Copilot
+
+O adapter Copilot v0.1 usa CLI Node.js e suporta escopos `user` e `workspace`, sendo `user` o padrão. Operações mutáveis exigem confirmação explícita por `--yes`; manifesto e hashes comprovam ownership; drift interrompe update e uninstall; hooks, plugins e MCP ficam fora da primeira entrega.
+
+A implementação automatizada não equivale à promoção do adapter. O gate permanece aberto até o VS Code/Copilot descobrir os seis agents e dez skills, Enki delegar corretamente e os casos comportamentais prioritários passarem.
+
 ## Gate concluído
 
 Consolidação do repositório Eridu puro:
@@ -72,4 +78,4 @@ Consolidação do repositório Eridu puro:
 
 ## Próxima decisão
 
-Definir o contrato do adapter Copilot definitivo: instalação, atualização, diagnóstico, remoção, formato materializado e critérios de aceite.
+Validar o adapter Copilot no host real: instalação supervisionada, descoberta pelo VS Code, seleção do Enki, carregamento das skills, delegação e gates humanos.
