@@ -12,6 +12,7 @@ All notable changes to Eridu Harness will be documented here. The format follows
 - GitHub Copilot adapter v0.1 with managed lifecycle and drift protection;
 - automated language policy and English/Portuguese runtime evaluation cases;
 - contribution, conduct, support, security, roadmap, and intake documentation.
+- machine-checked pull request metadata and a gated manual release workflow.
 
 ### Changed
 

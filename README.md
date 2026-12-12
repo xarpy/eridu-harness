@@ -161,6 +161,8 @@ See [ROADMAP.md](ROADMAP.md) for release gates and sequencing.
 
 Contributions are welcome through focused issues and pull requests. Read [CONTRIBUTING.md](CONTRIBUTING.md), follow the [Code of Conduct](CODE_OF_CONDUCT.md), and preserve the English canonical-source policy.
 
+Pull requests follow the [project PR standard](PULL_REQUESTS.md). Version tags and GitHub releases follow the [release standard](RELEASING.md).
+
 For vulnerabilities, do not open a public issue; follow [SECURITY.md](.github/SECURITY.md). For usage questions, see [SUPPORT.md](SUPPORT.md).
 
 ## License

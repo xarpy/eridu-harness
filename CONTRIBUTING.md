@@ -54,7 +54,7 @@ Keep each pull request focused and include:
 - security, compatibility, and migration impact;
 - remaining limitations or follow-up work.
 
-Use clear commits, respond to review findings, and do not merge your own change while blocking findings remain unresolved.
+Follow the [pull request standard](PULL_REQUESTS.md), use a conforming title, select a release impact, respond to review findings, and do not merge while blocking findings remain unresolved.
 
 ## Reporting security issues
 

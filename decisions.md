@@ -64,6 +64,14 @@ The canonical repository is `xarpy/eridu-harness`. Changes use focused branches 
 
 No open-source license is inferred. Selecting a license is a material legal decision and requires explicit owner approval before a `LICENSE` file or license badge is added.
 
+### ERIDU-015 — Pull request standard
+
+Pull requests use an English Conventional Commit-style title, a concise required-section template, explicit release impact, and automated metadata validation. Squash merge is preferred so the reviewed PR title becomes the commit subject on `main`.
+
+### ERIDU-016 — Tags and releases
+
+Releases use Semantic Versioning and immutable `vMAJOR.MINOR.PATCH` tags, with optional SemVer prerelease suffixes. A reviewed release-preparation PR updates `package.json` and `CHANGELOG.md`; a manually dispatched workflow on `main` reruns all validation before creating the tag and GitHub release.
+
 ## Current gate
 
 Review this English-source migration through a pull request, run the equivalent supervised Portuguese and English host cases, and select a license before any stable or open-source release.
