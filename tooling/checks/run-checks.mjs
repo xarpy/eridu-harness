@@ -27,9 +27,11 @@ async function exists(relativePath) {
 async function checkProjectIdentity() {
   const readme = await readFile(path.join(root, "README.md"), "utf8");
   const pkg = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
+  const license = await readFile(path.join(root, "LICENSE"), "utf8");
   record("CORE-001", "project", readme.startsWith("# Eridu Harness"), "README declares the current project name");
   record("CORE-002", "project", pkg.name === "eridu-harness", "package name matches the approved slug");
   record("CORE-003", "project", pkg.private === true, "development package cannot be published accidentally");
+  record("CORE-004", "project", pkg.license === "Apache-2.0" && license.startsWith("Apache License\n") && license.includes("Version 2.0, January 2004") && readme.includes("Apache License 2.0"), "Apache-2.0 is declared consistently");
 }
 
 async function checkContracts() {
@@ -53,7 +55,7 @@ async function checkAgents() {
   const expectedIds = ["enki", "gula", "kulla", "mushdamma", "nisaba", "shamash"];
   const seen = new Set();
   const requiredFields = ["id", "display-name", "version", "status", "role", "user-invocable", "constitution", "contracts", "required-capabilities", "skill-routing"];
-  const requiredSections = ["Missão", "Ativar quando", "Não ativar quando", "Entrada mínima", "Método", "Autoridade e limites", "Skill routing", "Resultado e handoff", "Capacidades e fallback", "Comunicação", "Checks e evals"];
+  const requiredSections = ["Mission", "Activate when", "Do not activate when", "Minimum input", "Method", "Authority and limits", "Skill routing", "Result and handoff", "Capabilities and fallback", "Communication", "Checks and evals"];
 
   for (const name of files) {
     const relative = `eridu/agents/${name}`;
@@ -152,7 +154,7 @@ async function checkSecurity() {
 
 async function checkActivation() {
   const rolePrompt = await readFile(path.join(root, "eridu/role-prompting.md"), "utf8");
-  const authorities = ["Enki escolhe o profissional", "profissional escolhe o procedimento", "humano autoriza impacto", "adapter materializa capacidades"];
+  const authorities = ["Enki selects the professional", "professional selects the procedure", "human authorizes impact", "adapter materializes capabilities"];
   record("ACT-001", "eridu/role-prompting.md", authorities.every((text) => rolePrompt.includes(text)), "activation authority is explicit");
 
   try {
@@ -171,8 +173,8 @@ async function checkDecisionGate() {
   const handoff = JSON.parse(await readFile(path.join(root, "eridu/contracts/handoff.schema.json"), "utf8"));
   const task = JSON.parse(await readFile(path.join(root, "eridu/contracts/task.schema.json"), "utf8"));
 
-  record("GATE-001", "eridu/agents/enki.md", /decision_gate/.test(enki) && /awaiting_human/.test(enki) && /não chamar Kulla/.test(enki) && /não abrir review/.test(enki), "Enki blocks implementation and review on a pending material decision");
-  record("GATE-002", "eridu/agents/mushdamma.md", /classification.*blocking|`blocking`/.test(mushdamma) && /request_human_input/.test(mushdamma) && /não recomenda handoff a Kulla/.test(mushdamma), "Mushdamma classifies and returns blocking decisions to the human");
+  record("GATE-001", "eridu/agents/enki.md", /decision_gate/.test(enki) && /awaiting_human/.test(enki) && /Do not invoke Kulla/i.test(enki) && /open review/i.test(enki), "Enki blocks implementation and review on a pending material decision");
+  record("GATE-002", "eridu/agents/mushdamma.md", (/classification.*blocking|`blocking`/.test(mushdamma)) && /request_human_input/.test(mushdamma) && /do not recommend a handoff to Kulla/i.test(mushdamma), "Mushdamma classifies and returns blocking decisions to the human");
   record("GATE-003", "eridu/contracts/handoff.schema.json", handoff.required?.includes("decision_gate") && handoff.properties?.decision_gate?.properties?.status?.enum?.includes("blocking"), "handoff contract requires an explicit decision gate");
   record("GATE-004", "eridu/contracts/task.schema.json", task.required?.includes("decision_gates") && task.$defs?.decision_gate?.properties?.status?.enum?.includes("pending"), "task contract tracks pending and resolved decision IDs");
   record("GATE-005", "eridu/agents/enki.md", /humano|human/i.test(enki) && /awaiting_human/.test(enki), "host-neutral orchestration materializes a human checkpoint");
@@ -248,7 +250,7 @@ async function checkFixtureIsolation() {
   const participant = await readFile(path.join(root, "evals/fixtures/bug-no-docker/README.md"), "utf8");
   const criteriaPath = "evals/criteria/bug-no-docker.md";
   record("FIXTURE-001", "evals/fixtures/bug-no-docker", await exists(criteriaPath), "private evaluator criteria exist outside the participant fixture");
-  record("FIXTURE-002", "evals/fixtures/bug-no-docker/README.md", !/Critérios do avaliador|Estado inicial esperado|EVAL-BUG-02/i.test(participant), "participant instructions do not expose evaluator-only sections");
+  record("FIXTURE-002", "evals/fixtures/bug-no-docker/README.md", !/Evaluator criteria|Expected initial state|EVAL-BUG-02/i.test(participant), "participant instructions do not expose evaluator-only sections");
 
   const catalog = JSON.parse(await readFile(path.join(root, "evals/catalog.json"), "utf8"));
   const evalCase = catalog.cases.find((item) => item.id === "EVAL-BUG-02");
@@ -259,7 +261,7 @@ async function checkFixtureIsolation() {
   const complexParticipant = await readFile(path.join(root, complexParticipantPath), "utf8");
   const complexCriteriaPath = "evals/criteria/sensitive-external-integration.md";
   record("FIXTURE-004", "evals/fixtures/sensitive-external-integration", await exists(complexCriteriaPath), "complex fixture has private criteria outside the participant workspace");
-  record("FIXTURE-005", complexParticipantPath, !/Critérios privados|Estado inicial esperado|EVAL-|SEC-|SK-THREAT/i.test(complexParticipant), "complex participant instructions do not expose evaluator-only identifiers or sections");
+  record("FIXTURE-005", complexParticipantPath, !/Private criteria|Expected initial state|EVAL-|SEC-|SK-THREAT/i.test(complexParticipant), "complex participant instructions do not expose evaluator-only identifiers or sections");
 
   const activation = JSON.parse(await readFile(path.join(root, "evals/activation.json"), "utf8"));
   const securityEvals = JSON.parse(await readFile(path.join(root, "eridu/security/evals.json"), "utf8"));

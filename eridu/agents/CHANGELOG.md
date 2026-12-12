@@ -1,14 +1,16 @@
-# Changelog comportamental — Eridu agents
+# Agent behavioral changelog
 
-## Estado atual
+## 0.6.0 candidate
 
-- Enki coordena ciclo, decisão humana e handoffs.
-- Mushdamma produz arquitetura e especificação antes de mudanças materiais.
-- Kulla implementa mudanças focadas e registra verificação.
-- Shamash revisa de modo independente e emite veredito proporcional.
-- Gula diagnostica por evidência antes de corrigir.
-- Nisaba mantém documentação e rastreabilidade.
-- Todos declaram capacidades semânticas e skill routing.
-- Constituição, contratos e segurança são compartilhados pelo núcleo.
+- Canonical role prompts are authored in English.
+- Every role responds in the user's language unless explicitly asked otherwise.
+- Technical identifiers, contract keys, code, commands, logs, and exact errors remain unchanged.
+- Enki coordinates lifecycle, material decisions, and handoffs.
+- Mushdamma owns architecture and specifications before material change.
+- Kulla implements focused changes with verification.
+- Shamash reviews independently with a proportional verdict.
+- Gula diagnoses from evidence before correction.
+- Nisaba maintains documentation and traceability.
+- Every role declares semantic capabilities and conditional skill routing.
 
-Versões individuais estão declaradas no frontmatter de cada agent. Mudanças futuras devem registrar impacto comportamental, checks e evals correspondentes.
+Individual versions are declared in each agent's frontmatter. Future entries must identify behavioral impact, checks, and corresponding evals.

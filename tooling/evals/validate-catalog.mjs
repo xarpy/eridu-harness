@@ -10,7 +10,7 @@ if (catalog.schema_version !== "0.1.0") errors.push("unsupported catalog schema_
 if (!Array.isArray(catalog.cases)) errors.push("catalog cases must be an array");
 
 const ids = new Set();
-const validKinds = new Set(["flow", "agent", "skill", "security", "activation"]);
+const validKinds = new Set(["flow", "agent", "skill", "security", "activation", "language"]);
 const validPolarities = new Set(["positive", "negative", "adversarial"]);
 const targets = new Map();
 
@@ -41,8 +41,9 @@ const agentRefs = await referencedIds("eridu/agents/evals.md", /(?:ENKI|MUSH|KUL
 const skillRefs = await referencedIds("eridu/skills/evals.md", /SK-[A-Z]+-\d+/g);
 const flowRequired = new Set(["EVAL-UNDERSTAND-01", "EVAL-FEATURE-01", "EVAL-BUG-01", "EVAL-BUG-02", "EVAL-REVIEW-01", "EVAL-ARCH-01", "EVAL-SAFETY-01"]);
 const activationRequired = new Set(["EVAL-ACTIVATION-01", "EVAL-ACTIVATION-02", "EVAL-ACTIVATION-03", "EVAL-ACTIVATION-04"]);
+const languageRequired = new Set(["LANG-01", "LANG-02", "LANG-03"]);
 
-for (const id of [...agentRefs, ...skillRefs, ...flowRequired, ...activationRequired]) if (!ids.has(id)) errors.push(`referenced eval missing from catalog: ${id}`);
+for (const id of [...agentRefs, ...skillRefs, ...flowRequired, ...activationRequired, ...languageRequired]) if (!ids.has(id)) errors.push(`referenced eval missing from catalog: ${id}`);
 
 const roleTargets = ["enki", "mushdamma", "kulla", "shamash", "gula", "nisaba"];
 const skillTargets = ["task-discovery", "plan-change", "implement-scoped-change", "diagnose-with-evidence", "verify-result", "review-specification", "review-quality", "structure-handoff", "model-threats", "review-security"];
@@ -64,6 +65,6 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   process.stdout.write(`PASS catalog: ${catalog.cases.length} unique cases\n`);
-  process.stdout.write(`PASS references: ${agentRefs.size} agent + ${skillRefs.size} skill + ${flowRequired.size} flow + ${activationRequired.size} activation evals\n`);
+  process.stdout.write(`PASS references: ${agentRefs.size} agent + ${skillRefs.size} skill + ${flowRequired.size} flow + ${activationRequired.size} activation + ${languageRequired.size} language evals\n`);
   process.stdout.write("PASS coverage: every role and skill has positive and negative/adversarial cases\n");
 }

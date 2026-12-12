@@ -2,6 +2,8 @@ import { spawnSync } from "node:child_process";
 import process from "node:process";
 
 const commands = [
+  ["tooling/github/test-policies.mjs"],
+  ["tooling/checks/check-language.mjs"],
   ["tooling/checks/run-checks.mjs"],
   ["tooling/adapters/test-copilot-adapter.mjs"],
   ["tooling/evals/validate-catalog.mjs"],

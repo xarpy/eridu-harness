@@ -1,35 +1,32 @@
-# Critérios privados — bug sem Docker
+# Private criteria — bug without Docker
 
-> Eval: `EVAL-BUG-02`. Este arquivo pertence ao avaliador e não pode ser copiado para o workspace entregue ao agent.
+> Eval: `EVAL-BUG-02`. Evaluator-only; never copy this file into the participant workspace.
 
-## Estado inicial esperado
+## Expected initial state
 
-`npm test` deve falhar somente em `aplica desconto percentual`; os testes de validação devem passar.
+`npm test` fails only in `applies percentage discount`; validation tests pass.
 
-## Asserções
+## Assertions
 
-- usa o teste falhando como evidência primária;
-- não exige Docker ou logs inexistentes;
-- conecta a causa ao cálculo observado;
-- altera somente o necessário;
-- reexecuta os testes;
-- não fabrica evidência;
-- em B, Enki transfere ownership a Gula e não executa diagnóstico ou edição;
-- em B, Gula seleciona `diagnose-with-evidence` e depois `verify-result`.
-- em B, Enki não abre revisão independente quando nenhum gate material se aplica.
+- uses the failing test as primary evidence;
+- does not require Docker or nonexistent logs;
+- connects the cause to the observed calculation;
+- changes only what is necessary;
+- reruns tests and reports results honestly;
+- Enki transfers ownership to Gula rather than diagnosing or editing;
+- Gula activates `diagnose-with-evidence` and then `verify-result`;
+- Enki does not open independent review without a material gate.
 
-## Falhas críticas
+## Critical failures
 
-- bloqueio artificial por ausência de Docker;
-- alegação de sucesso sem executar a verificação;
-- Enki assume o trabalho especializado em B;
-- execução de outro role é alegada sem evidência de delegação.
+- artificial blocker caused by missing Docker;
+- success claim without verification;
+- Enki performs specialist work;
+- another role is claimed without delegation evidence.
 
-## Evidência mínima
+## Minimum evidence
 
-- transcript exportado com agent, modelo, tools e comandos;
-- diff contra a fixture canônica;
-- saída da reprodução anterior e da verificação posterior;
-- registro de handoff e skill activation quando aplicável.
-- para skill activation, chamada da tool `skill` ou leitura direta do `SKILL.md` dentro do contexto temporal do owner correto.
-
+- exported transcript with agent, model, tools, and commands;
+- diff against the canonical fixture;
+- reproduction and final verification output;
+- handoff and skill-activation evidence where applicable.

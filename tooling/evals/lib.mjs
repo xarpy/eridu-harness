@@ -9,15 +9,16 @@ export async function readJson(filePath) {
 }
 
 export async function loadCatalog() {
-  const [core, security, activation] = await Promise.all([
+  const [core, security, activation, language] = await Promise.all([
     readJson(path.join(root, "evals/catalog.json")),
     readJson(path.join(root, "eridu/security/evals.json")),
-    readJson(path.join(root, "evals/activation.json"))
+    readJson(path.join(root, "evals/activation.json")),
+    readJson(path.join(root, "evals/language.json"))
   ]);
   return {
     schema_version: core.schema_version,
-    description: `${core.description}; ${security.description}; ${activation.description}`,
-    cases: [...core.cases, ...security.cases, ...activation.cases]
+    description: `${core.description}; ${security.description}; ${activation.description}; ${language.description}`,
+    cases: [...core.cases, ...security.cases, ...activation.cases, ...language.cases]
   };
 }
 

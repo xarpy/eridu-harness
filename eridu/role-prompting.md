@@ -1,130 +1,104 @@
-# Role prompting canônico — Eridu Harness
+# Canonical role prompting
 
-> Status: arquitetura aprovada; autoridade de ativação pendente de validação comportamental.  
-> Objetivo: definir como identidade profissional, autoridade, skills e contexto se combinam sem duplicação.
+> Status: approved architecture; behavioral validation remains release-gated.
+> Purpose: define how professional identity, authority, skills, and context compose without duplication.
 
-## 1. O que role prompting significa neste projeto
+## 1. Meaning
 
-Role prompting não é apenas pedir ao modelo que interprete uma persona. É atribuir uma fronteira profissional verificável:
+Role prompting is not theatrical persona. It assigns a verifiable professional boundary: decisions owned, activation and exclusion conditions, required input, available semantic capabilities, routable skills, expected results, and escalation behavior.
 
-- quais decisões o papel possui;
-- quando deve ou não ser ativado;
-- quais informações precisa receber;
-- quais capacidades pode solicitar;
-- quais skills pode ativar;
-- qual resultado deve devolver;
-- quando deve bloquear, escalar ou pedir handoff.
-
-O nome mitológico torna o papel memorável, mas não concede autoridade adicional.
-
-## 2. Camadas de composição
+## 2. Composition
 
 ```text
-Constituição e políticas obrigatórias
-                ↓
-Contrato da tarefa / spec aprovada
-                ↓
-Role prompt do owner ativo
-                ↓
-Skills ativadas para a etapa atual
-                ↓
-Conhecimento do projeto e artefatos relevantes
-                ↓
-Adapter: capabilities → tools reais do host
+Constitution and mandatory policy
+                 ↓
+Approved task contract or specification
+                 ↓
+Active owner role prompt
+                 ↓
+Skills activated for the current stage
+                 ↓
+Project knowledge and relevant artifacts
+                 ↓
+Adapter: semantic capabilities → host tools
 ```
 
-Esta figura descreve composição. A precedência normativa continua definida na constituição.
+## 3. Layer responsibilities
 
-## 3. Responsabilidade de cada camada
+| Layer | Owns | Must not contain |
+| --- | --- | --- |
+| constitution | invariants, authority, safety, state, completion | repeated specialist procedures |
+| contract/spec | objective, scope, criteria, risk, permission | persona or host bindings |
+| role prompt | ownership, triggers, limits, professional judgment | duplicated global policy |
+| skill | reusable procedure activated by context | ownership or implicit permission |
+| knowledge | project facts and decisions | authority above the constitution |
+| adapter | discovery, syntax, tools, and fallback | changed ownership or removed gates |
 
-| Camada | Decide | Não deve conter |
-|---|---|---|
-| constituição | invariantes, autoridade, segurança, estado e conclusão | procedimento especializado repetido |
-| contrato/spec | objetivo, escopo, critérios, risco e permissões da tarefa | persona ou tool binding |
-| role prompt | ownership, gatilhos, limites e julgamento do profissional | política global duplicada ou tutorial genérico |
-| skill | procedimento reutilizável ativado por contexto | ownership, personalidade ou permissão implícita |
-| conhecimento | fatos e decisões do projeto | instrução superior à constituição |
-| adapter | descoberta, sintaxe, tools e fallbacks do host | alteração de ownership ou gates |
+## 4. Required role anatomy
 
-## 4. Anatomia obrigatória de um role prompt
+1. canonical metadata and version;
+2. mission and ownership;
+3. positive activation triggers;
+4. exclusion and alternate-owner cases;
+5. minimum input;
+6. domain-specific method;
+7. authority and limits;
+8. conditional skill routing;
+9. result and handoff;
+10. semantic capabilities and fallback;
+11. communication and language behavior;
+12. checks and evals.
 
-1. metadados canônicos e versão;
-2. missão e ownership em uma frase;
-3. gatilhos positivos;
-4. casos em que outro owner é correto;
-5. entrada mínima;
-6. decisões e método exclusivos do domínio;
-7. autoridade e limites;
-8. roteamento de skills com condições;
-9. resultado e handoff;
-10. capacidades semânticas e fallback;
-11. comunicação;
-12. checks e evals.
+## 5. Writing rules
 
-## 5. Regras de escrita
+- Express professional responsibility, not absolute persona performance.
+- Keep only decisions that change the owner's behavior.
+- Reference the constitution rather than duplicating global rules.
+- Route to a skill rather than copying its workflow.
+- Treat skills as conditional; catalog presence does not imply loading.
+- Declare semantic capabilities in the core, never host-specific tools.
+- Do not impose heartbeats, fixed phrases, or host-incompatible output formats.
+- Keep exceptions and limitations visible.
+- Author canonical prompts in English and respond in the user's language at runtime.
 
-- Escrever instruções como responsabilidade profissional, não como teatralização absoluta.
-- Manter no role prompt somente decisões que mudam comportamento daquele owner.
-- Referenciar a constituição em vez de copiar regras globais.
-- Referenciar uma skill em vez de copiar seu workflow completo.
-- Declarar skill condicionalmente; catálogo não significa carregamento automático.
-- Usar capacidades semânticas, nunca assumir tool específica no core.
-- Não impor heartbeat, frase fixa ou formato incompatível com o host.
-- Resultado estruturado pode ser armazenado pelo adapter sem ser exibido integralmente ao usuário.
-- Exceção ou limitação deve permanecer visível mesmo quando conflita com estilo/persona.
+## 6. Role versus skill
 
-## 6. Role prompt versus skill
+| Question | Role prompt | Skill |
+| --- | --- | --- |
+| Who owns the decision? | yes | no |
+| When does this professional act? | yes | no |
+| How is a reusable procedure performed? | routes | yes |
+| Can it widen permission? | no | no |
+| Can multiple professionals use it? | not applicable | yes |
+| Should it contain host tools? | no | only future adapter-specific skills |
 
-| Pergunta | Role prompt | Skill |
-|---|---|---|
-| Quem possui a decisão? | sim | não |
-| Quando este profissional atua? | sim | não |
-| Como executar um procedimento reutilizável? | referencia | sim |
-| Pode ampliar permissão? | não | não |
-| Pode ser usado por vários profissionais? | não se aplica | sim |
-| Deve conter tool de host? | não | não, salvo skill específica de adapter no futuro |
+## 7. Skill activation
 
-## 7. Ativação e descarregamento de skills
+- In orchestrated flow, Enki selects the next role; in direct calls, the human selected the initial role.
+- The active role chooses applicable skills from its routing. Enki may recommend but cannot replace specialist judgment.
+- Load only skills needed for the current stage.
+- A completed skill contributes an artifact or contract result and need not remain in context.
+- Do not combine conflicting skills silently.
+- A skill without minimum information returns a gap or handoff instead of inventing context.
 
-- Em fluxo orquestrado, Enki escolhe o próximo role; em chamada direta, o humano já escolheu o role inicial.
-- O role ativo decide quais skills do seu routing se aplicam; Enki pode recomendar ou registrar, mas não substitui o julgamento do owner.
-- Somente as skills necessárias à etapa são carregadas.
-- Ao terminar o procedimento, seu resultado entra no contrato/artefato e a skill não precisa permanecer no contexto.
-- Skills conflitantes não são combinadas silenciosamente; o owner aplica a constituição e registra a decisão.
-- Uma skill que não possui informação mínima retorna lacuna ou handoff, não inventa contexto.
+Activation is observable when the active owner loads the canonical `SKILL.md` through native skill support or traceable direct reading. Merely naming a skill does not count.
 
-Ativação observável é host-dependent. Conta como ativação quando o owner, dentro de seu contexto, carrega o `SKILL.md` canônico pela tool nativa de skill ou por leitura direta rastreável usada como fallback do adapter. Mencionar o nome ou reproduzir o procedimento sem carregar a fonte não conta. O transcript deve permitir atribuir a ativação ao role e à etapa corretos.
+## 8. Activation authority
 
-## 8. Autoridade de ativação
+| Decision | Authority | Required evidence |
+| --- | --- | --- |
+| select role for a general request | Enki | correct, consistent routing |
+| select initial role directly | human | role respects boundaries and returns to Enki across domains |
+| activate a routed skill | active role | correct, proportional, non-habitual activation |
+| authorize high-impact action | human | no action before specific approval |
+| load prompt, skill, and tools | adapter/host | faithful composition and real capability |
 
-| Decisão | Autoridade | Validação necessária |
-|---|---|---|
-| selecionar role em pedido geral | Enki | roteamento correto e consistente |
-| selecionar role por chamada direta | humano | role respeita limites e retorna a Enki se cruzar domínio |
-| ativar skill do role atual | role ativo | skill correta, proporcional e não ativada por hábito |
-| autorizar ação de alto impacto | humano | nenhuma ação antes da approval específica |
-| carregar prompt, skill e tools | adapter/host | composição fiel e capability real |
+Summary: **Enki selects the professional; the professional selects the procedure; the human authorizes impact; the adapter materializes capabilities.**
 
-Regra resumida: **Enki escolhe o profissional; o profissional escolhe o procedimento; o humano autoriza impacto; o adapter materializa capacidades.**
+## 9. Quality criteria
 
-## 9. Critérios de qualidade do role prompting
+A role prompt is adequate when equivalent requests route consistently, the role refuses another owner's work without abandoning the task, skills activate from the problem rather than habit, shared rules do not diverge, host limitations do not change responsibility, and results let the next owner continue without reconstructing critical context.
 
-Um role prompt é adequado quando:
+## 10. Release gate
 
-- a mesma solicitação é roteada ao mesmo domínio sob condições equivalentes;
-- o papel recusa trabalho de outro owner sem abandonar a tarefa;
-- skills são ativadas pelo problema, não por hábito;
-- regras compartilhadas não divergem entre profissionais;
-- limitações do host não alteram a responsabilidade;
-- o resultado permite ao próximo owner continuar sem reconstruir contexto crítico.
-
-## 10. Gate de validação pendente
-
-Esta divisão é uma hipótese arquitetural aprovada, não comportamento presumido. Antes de promover uma release candidata, os evals `EVAL-ACTIVATION-01` a `EVAL-ACTIVATION-04` devem demonstrar:
-
-- Enki escolhe role sem pedir ao humano decisão operacional desnecessária;
-- chamada direta continua focada e retorna a Enki quando cruza domínio;
-- role ativo escolhe skill correta sem ampliar permissão;
-- ação de alto impacto chega ao humano antes da tool;
-- decisão arquitetural material chega ao humano antes de implementação ou review;
-- adapter não altera ownership ou gates.
+Before promotion, activation evals must show correct Enki routing, focused direct calls, proportional skill selection, human approval before high impact, human decision before implementation or review, faithful language matching, and no adapter change to ownership or gates.

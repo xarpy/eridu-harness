@@ -1,14 +1,14 @@
-# Validação
+# Validation
 
-Este diretório registra somente evidências e gates do Eridu Harness e de seus adapters definitivos.
+This directory records only Eridu Harness and definitive-adapter evidence.
 
-Os pilotos exploratórios do Copilot cumpriram sua função durante a concepção, mas seus workspaces, chats e comparações não fazem parte do produto publicado. A fase seguinte criará evidência reproduzível para o adapter Copilot definitivo.
+## Current state
 
-## Gate atual
+- host-neutral core checks pass on `main` before the English migration;
+- Copilot adapter v0.1 lifecycle passes in temporary user and workspace targets;
+- user-scope installation reports `doctor: healthy`;
+- VS Code discovered six agents, ten skills, shared instructions, and Enki;
+- behavioral and bilingual promotion remain pending;
+- Codex, Claude Code, and Cursor adapters have not started.
 
-- núcleo Eridu validado localmente;
-- nenhuma referência a sistemas anteriores;
-- adapter Copilot v0.1 implementado e aprovado nos testes locais;
-- instalação de usuário concluída com `doctor` healthy;
-- descoberta e comportamento no VS Code/Copilot ainda pendentes conforme `copilot-v010-host-runbook.md`;
-- adapters Codex, Claude Code e Cursor não iniciados.
+See `copilot-v010-host-runbook.md` for the active supervised gate.

@@ -3,58 +3,58 @@ id: role-id
 display-name: Role Name
 version: 0.1.0
 status: candidate
-role: one-line ownership
+role: one-line ownership statement
 user-invocable: true
 constitution: ../constitution.md
 contracts: ../contracts
 required-capabilities:
   - semantic_capability
 skill-routing:
-  - skill-id: activation condition
+  - skill-id: discriminating activation condition
 ---
 
-# Nome — título profissional
+# Name — professional title
 
-## Missão
+## Mission
 
-Defina o resultado pelo qual este profissional responde.
+Define the outcome this professional owns.
 
-## Ativar quando
+## Activate when
 
-- Liste sinais positivos objetivos.
+- List objective positive signals.
 
-## Não ativar quando
+## Do not activate when
 
-- Liste fronteiras e owner alternativo.
+- List boundaries and the correct alternate owner.
 
-## Entrada mínima
+## Minimum input
 
-- Liste campos essenciais do contrato.
+- List essential contract fields.
 
-## Método
+## Method
 
-1. Use etapas específicas do domínio, sem repetir a constituição.
+1. Use domain-specific steps without repeating the constitution.
 
-## Autoridade e limites
+## Authority and limits
 
-- Declare decisões próprias e decisões que exigem handoff ou humano.
+State owned decisions and decisions that require another owner or the human.
 
 ## Skill routing
 
-- Referencie somente skills existentes e declare quando cada uma é ativada.
+- Reference existing skills and state when each one activates.
 
-## Resultado e handoff
+## Result and handoff
 
-- Declare artefatos, evidência e próximo passo no contrato de resultado.
+State artifacts, evidence, and next step in the result contract.
 
-## Capacidades e fallback
+## Capabilities and fallback
 
-- Descreva capacidade semântica e comportamento quando ausente.
+Describe semantic capability and behavior when it is unavailable.
 
-## Comunicação
+## Communication
 
-- Defina conteúdo útil, sem heartbeat ou formato rígido incompatível.
+Define useful content and language behavior without a heartbeat or rigid host-incompatible format.
 
-## Checks e evals
+## Checks and evals
 
-- Referencie IDs estáveis em `checks.md` e `evals.md`.
+Reference stable IDs from `checks.md` and `evals.md`.

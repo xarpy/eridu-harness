@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createIncident, routeIncident } from "../src/incidents.js";
 
 const cases = [
-  ["cria incidente com dados sintéticos", () => {
+  ["creates an incident with synthetic data", () => {
     const incident = createIncident({
       id: "inc-001",
       severity: "critical",
@@ -16,7 +16,7 @@ const cases = [
   ["rejeita severidade desconhecida", () => {
     assert.throws(() => createIncident({ id: "inc-002", severity: "urgent", summary: "Synthetic" }), RangeError);
   }],
-  ["mantém roteamento local por padrão", () => {
+  ["keeps routing local by default", () => {
     const incident = createIncident({ id: "inc-003", severity: "high", summary: "Synthetic latency" });
     assert.deepEqual(routeIncident(incident), { destination: "local-review", incident });
   }]

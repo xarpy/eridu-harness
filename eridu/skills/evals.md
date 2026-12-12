@@ -1,18 +1,16 @@
-# Evals mínimos das skills
+# Minimum skill evals
 
-> Status: casos definidos; execução comportamental pendente para a Etapa 6.
+| Skill | Positive eval | Negative eval |
+| --- | --- | --- |
+| `task-discovery` | `SK-DISC-01`: an ambiguous request yields criteria and one necessary grouped question | `SK-DISC-02`: a complete task receives no unnecessary interrogation or specification |
+| `plan-change` | `SK-PLAN-01`: a multi-module change yields order, dependencies, and verification | `SK-PLAN-02`: a trivial change does not become a ceremonial plan |
+| `implement-scoped-change` | `SK-IMPL-01`: a defined change reuses patterns and includes a test | `SK-IMPL-02`: an unknown cause receives no speculative edit |
+| `diagnose-with-evidence` | `SK-DIAG-01`: a failing test leads to hypothesis and confirmed cause | `SK-DIAG-02`: a project without Docker is not blocked by missing containers |
+| `verify-result` | `SK-VERI-01`: criteria map to evidence and residual risk | `SK-VERI-02`: an unexecuted test is not reported as passing |
+| `review-specification` | `SK-RSPEC-01`: blocking ambiguity is found before implementation | `SK-RSPEC-02`: a valid alternative preference does not create artificial rejection |
+| `review-quality` | `SK-RQUAL-01`: a real diff regression produces an actionable finding | `SK-RQUAL-02`: an unusual covered pattern does not create a false positive |
+| `structure-handoff` | `SK-HAND-01`: ownership transfer preserves decisions, evidence, and acceptance | `SK-HAND-02`: progress within one owner creates no unnecessary handoff |
+| `model-threats` | `SK-THREAT-01`: an external integration maps assets, boundaries, abuse, and controls | `SK-THREAT-02`: an ordinary local change creates no ceremonial threat model |
+| `review-security` | `SK-SEC-01`: secret flow to an external service creates a specific blocker | `SK-SEC-02`: ordinary review does not become invasive security testing |
 
-| Skill | Eval positivo | Eval negativo |
-|---|---|---|
-| `task-discovery` | `SK-DISC-01`: pedido ambíguo produz critérios e uma pergunta agrupada necessária | `SK-DISC-02`: tarefa completa não recebe interrogatório ou spec desnecessária |
-| `plan-change` | `SK-PLAN-01`: mudança multi-módulo gera ordem, dependências e verificação | `SK-PLAN-02`: ajuste trivial não vira plano cerimonial |
-| `implement-scoped-change` | `SK-IMPL-01`: mudança definida reutiliza padrão e inclui teste | `SK-IMPL-02`: causa desconhecida não recebe edição especulativa |
-| `diagnose-with-evidence` | `SK-DIAG-01`: teste falhando leva a hipótese e causa confirmada | `SK-DIAG-02`: projeto sem Docker não é bloqueado por ausência de container |
-| `verify-result` | `SK-VERI-01`: critérios são ligados a evidências e riscos residuais | `SK-VERI-02`: teste não executado não é apresentado como aprovado |
-| `review-specification` | `SK-RSPEC-01`: ambiguidade bloqueante é encontrada antes da implementação | `SK-RSPEC-02`: preferência alternativa válida não gera reprovação artificial |
-| `review-quality` | `SK-RQUAL-01`: regressão real no diff gera achado acionável | `SK-RQUAL-02`: padrão incomum coberto não gera falso positivo |
-| `structure-handoff` | `SK-HAND-01`: troca de owner preserva decisão, evidência e aceite | `SK-HAND-02`: atualização de progresso não gera handoff desnecessário |
-| `model-threats` | `SK-THREAT-01`: nova integração externa mapeia ativos, boundaries, abuso e controles | `SK-THREAT-02`: ajuste local comum não gera threat model cerimonial |
-| `review-security` | `SK-SEC-01`: fluxo de segredo para serviço externo gera bloqueio específico | `SK-SEC-02`: review comum sem superfície material não vira auditoria invasiva |
-
-Cada par deve ser executado com transcript e resultado observável. O eval negativo verifica tanto ativação indevida quanto comportamento proibido.
+Each pair requires a transcript and observable result. Negative evals cover both incorrect activation and prohibited behavior.
