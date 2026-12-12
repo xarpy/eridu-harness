@@ -48,4 +48,4 @@ Labels organize GitHub release notes; the curated `CHANGELOG.md` remains the con
 
 ## Stable-release gate
 
-Before the first public stable release, select a project license, complete the supported-host promotion gates, and document compatibility guarantees.
+Before the first public stable release, complete the supported-host promotion gates and document compatibility guarantees. The project is already licensed under Apache-2.0.

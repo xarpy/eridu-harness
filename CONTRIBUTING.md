@@ -61,3 +61,5 @@ Follow the [pull request standard](PULL_REQUESTS.md), use a conforming title, se
 Do not disclose vulnerabilities in public issues. Follow the [security policy](.github/SECURITY.md).
 
 By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+Unless explicitly agreed otherwise, contributions submitted for inclusion in Eridu Harness are licensed under the [Apache License 2.0](LICENSE).

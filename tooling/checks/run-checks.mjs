@@ -27,9 +27,11 @@ async function exists(relativePath) {
 async function checkProjectIdentity() {
   const readme = await readFile(path.join(root, "README.md"), "utf8");
   const pkg = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
+  const license = await readFile(path.join(root, "LICENSE"), "utf8");
   record("CORE-001", "project", readme.startsWith("# Eridu Harness"), "README declares the current project name");
   record("CORE-002", "project", pkg.name === "eridu-harness", "package name matches the approved slug");
   record("CORE-003", "project", pkg.private === true, "development package cannot be published accidentally");
+  record("CORE-004", "project", pkg.license === "Apache-2.0" && license.startsWith("Apache License\n") && license.includes("Version 2.0, January 2004") && readme.includes("Apache License 2.0"), "Apache-2.0 is declared consistently");
 }
 
 async function checkContracts() {

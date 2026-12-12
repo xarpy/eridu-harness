@@ -2,6 +2,7 @@
   "name": "eridu-harness",
   "version": "0.1.0",
   "private": true,
+  "license": "Apache-2.0",
   "description": "Portable multi-agent development harness with a host-neutral core",
   "type": "module",
   "scripts": {

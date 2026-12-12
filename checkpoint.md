@@ -19,6 +19,7 @@ Date: 2026-12-12
 
 - run one English and one Portuguese behavior case;
 - receive review through a pull request before merging to `main`.
+- enable required branch checks if the repository becomes public or its GitHub plan supports protection for private repositories.
 
 ## Completed on this branch
 
@@ -27,6 +28,7 @@ Date: 2026-12-12
 - the user-scope Copilot projection was updated with 17 managed files;
 - Copilot `doctor` reports `healthy` with no errors or warnings;
 - community health files and repository intake templates are present.
+- PR title/body validation and release-policy tests pass; GitHub plan limitations currently prevent required branch protection on this private repository.
 
 ## Current Copilot fixture
 

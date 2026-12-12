@@ -13,6 +13,7 @@ All notable changes to Eridu Harness will be documented here. The format follows
 - automated language policy and English/Portuguese runtime evaluation cases;
 - contribution, conduct, support, security, roadmap, and intake documentation.
 - machine-checked pull request metadata and a gated manual release workflow.
+- Apache-2.0 open-source licensing.
 
 ### Changed
 

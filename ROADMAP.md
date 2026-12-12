@@ -42,4 +42,4 @@ Run equivalent cases across supported hosts, distinguish legitimate host differe
 
 ## Phase 7 — Stable distribution
 
-Select a license, define semantic versioning and compatibility guarantees, package supported adapters, publish releases, and establish a support policy suitable for stable use.
+Define compatibility guarantees, package supported adapters, publish releases, and establish a support policy suitable for stable use. Apache-2.0 licensing and Semantic Versioning policy are already established.

@@ -60,9 +60,9 @@ At runtime, Eridu detects the user's language and responds in that language unle
 
 The canonical repository is `xarpy/eridu-harness`. Changes use focused branches and pull requests with automated validation. Community health files document contribution, conduct, support, security, ownership, and issue/PR intake.
 
-### ERIDU-014 — License remains an owner decision
+### ERIDU-014 — License
 
-No open-source license is inferred. Selecting a license is a material legal decision and requires explicit owner approval before a `LICENSE` file or license badge is added.
+Eridu Harness is open source under the Apache License 2.0. The license permits use, modification, and distribution under its conditions and includes an express patent grant. Contributions are accepted under the same license unless explicitly agreed otherwise.
 
 ### ERIDU-015 — Pull request standard
 
@@ -74,4 +74,4 @@ Releases use Semantic Versioning and immutable `vMAJOR.MINOR.PATCH` tags, with o
 
 ## Current gate
 
-Review this English-source migration through a pull request, run the equivalent supervised Portuguese and English host cases, and select a license before any stable or open-source release.
+Review this English-source migration through a pull request and run the equivalent supervised Portuguese and English host cases before adapter promotion.

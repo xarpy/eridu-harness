@@ -5,6 +5,7 @@
 ![Node.js](https://img.shields.io/badge/Node.js-20%20%7C%2024-339933?logo=nodedotjs&logoColor=white)
 ![Copilot adapter](https://img.shields.io/badge/adapter-GitHub%20Copilot-000000?logo=githubcopilot&logoColor=white)
 ![Canonical language](https://img.shields.io/badge/source-English-1f6feb)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 Eridu Harness is a portable, supervised development harness for AI-assisted software work. It combines professional roles, reusable skills, structured contracts, security governance, and behavioral evaluations in a host-neutral core.
 
@@ -167,4 +168,4 @@ For vulnerabilities, do not open a public issue; follow [SECURITY.md](.github/SE
 
 ## License
 
-No open-source license has been selected yet. Until a license file is added, no permission to use, modify, or redistribute this project should be assumed beyond applicable law and explicit authorization from the owner.
+Eridu Harness is licensed under the [Apache License 2.0](LICENSE), a permissive license that includes an express patent grant. Contributions are accepted under the same license unless explicitly agreed otherwise.
