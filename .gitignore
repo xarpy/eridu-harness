@@ -29,3 +29,6 @@ Thumbs.db
 /legacy/
 /architecture-audit.md
 /memory.md
+/decisions.md
+/purpose.md
+/checkpoint.md

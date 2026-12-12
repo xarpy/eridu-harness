@@ -65,7 +65,7 @@ Use `None` or `Not applicable` rather than deleting a required section. Never ma
 
 Prefer squash merge so the validated PR title becomes the permanent commit subject on `main`. Delete the source branch after merge. Do not force-push `main` or merge a PR with a red required check.
 
-The canonical repository runs `Node.js 20`, `Node.js 24`, and `Title and body` checks. Configure them as required branch checks whenever the GitHub repository plan supports protection for the repository visibility. Until then, maintainers must treat the same green checks as a procedural merge gate.
+The canonical repository protects `main` and requires pull requests, an up-to-date branch, linear history, resolved conversations, and green `Node.js 20`, `Node.js 24`, and `Title and body` checks. Force-push and branch deletion are disabled.
 
 ## Release impact
 
