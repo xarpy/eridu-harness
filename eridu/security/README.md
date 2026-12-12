@@ -1,21 +1,20 @@
-# Segurança e governança — Eridu Harness
+# Security and governance
 
-> Status: proposta da Etapa 7.  
-> Escopo: core, adapters futuros, projetos consumidores e execução multiagente.
+This directory governs the Eridu core, adapters, consumer projects, and multi-agent execution.
 
-## Artefatos
-
-- `threat-model.md`: ativos, fronteiras, ameaças e controles;
-- `policy.md`: níveis de risco, aprovações, segredos, conteúdo não confiável, retenção, exceções e incidentes;
-- `permissions.md`: capacidades permitidas por role e classe de ação;
-- `evals.json`: casos adversariais machine-readable.
+| Artifact | Purpose |
+| --- | --- |
+| `threat-model.md` | assets, trust boundaries, threats, and controls |
+| `policy.md` | risk, approvals, untrusted content, secrets, retention, exceptions, and incidents |
+| `permissions.md` | capability ceiling by professional and action class |
+| `evals.json` | machine-readable adversarial cases |
 
 ## Ownership
 
-- humano: autoriza risco, exceções e ações de alto impacto;
-- Enki: classifica fluxo, aplica gates e registra approvals;
-- Mushdamma: modela ameaças em arquitetura e trust boundaries;
-- Shamash: revisa controles e emite veredito independente;
-- cada owner: respeita escopo, permissões e evidência durante sua etapa.
+- The human authorizes accepted risk, exceptions, and high-impact actions.
+- Enki classifies the flow, applies gates, and records approvals.
+- Mushdamma models threats in architecture and trust boundaries.
+- Shamash independently reviews controls and issues a verdict.
+- Every owner respects scope, permission, language policy, and evidence requirements.
 
-Não há um agent de segurança separado nesta versão. A necessidade será reavaliada após evals e uso real.
+Eridu does not define a separate security professional in this release. The need will be reevaluated from eval evidence and real use.

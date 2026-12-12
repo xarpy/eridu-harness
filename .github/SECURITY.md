@@ -1,35 +1,34 @@
-# Política de reporte de segurança
+# Security policy
 
-## Versões suportadas
+## Supported versions
 
-Eridu Harness ainda está em desenvolvimento e não possui uma versão estável publicada. Correções de segurança são aplicadas somente à branch `main` e à candidata mais recente mantida no repositório.
+Eridu Harness is in alpha and has no stable release. Security fixes target `main` and the latest actively maintained candidate.
 
-## Como reportar uma vulnerabilidade
+## Reporting a vulnerability
 
-Não publique segredos, dados pessoais, instruções exploráveis ou detalhes de uma vulnerabilidade em uma issue pública.
+Do not publish secrets, personal data, exploitable instructions, or vulnerability details in a public issue.
 
-Use preferencialmente o recurso **Report a vulnerability** do GitHub, quando habilitado neste repositório. Se ele não estiver disponível, entre em contato com os mantenedores por um canal privado antes de divulgar detalhes técnicos.
+Prefer GitHub's **Report a vulnerability** feature when enabled. Otherwise contact the maintainers through a private channel before disclosing technical details.
 
-Inclua, quando possível:
+Include when possible:
 
-- componente e versão afetados;
-- impacto e cenário de exploração;
-- passos mínimos de reprodução usando dados sintéticos;
-- evidência sem segredo real;
-- mitigação ou correção sugerida;
-- condições necessárias para divulgação coordenada.
+- affected component and version or commit;
+- impact and credible exploitation scenario;
+- minimal reproduction with synthetic data;
+- evidence without real secrets;
+- suggested mitigation;
+- coordinated-disclosure requirements.
 
-O recebimento será confirmado assim que possível. Severidade, prazo e forma de divulgação serão definidos após triagem e reprodução. Nenhum reporte deve exigir teste destrutivo, acesso não autorizado ou efeito em serviço externo.
+Do not perform destructive tests, access data without authorization, or affect external services.
 
-## Escopo
+## In scope
 
-São especialmente relevantes falhas que permitam:
+- authority escalation across agents, skills, adapters, or handoffs;
+- external, destructive, or privileged execution without approval;
+- secret or sensitive-data exposure or unintended persistence;
+- prompt injection overriding the constitution or security policy;
+- fabricated evidence, omitted gates, or contract bypass;
+- writes outside the authorized workspace;
+- adapter ownership, path traversal, symlink, or unsafe uninstall failures.
 
-- expansão indevida de autoridade entre agents, skills, adapters ou handoffs;
-- execução externa, destrutiva ou privilegiada sem aprovação;
-- exposição ou persistência indevida de segredos e dados sensíveis;
-- instrução não confiável superar a constituição ou a policy;
-- fabricação de evidência, omissão de gate ou bypass dos contratos;
-- escrita fora do workspace autorizado.
-
-Achados exclusivamente teóricos, sem impacto demonstrável, ainda podem ser relatados, mas devem ser identificados como hipótese.
+Theoretical findings are welcome when clearly identified as hypotheses.

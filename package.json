@@ -7,6 +7,7 @@
   "scripts": {
     "validate": "node tooling/validate-all.mjs",
     "check": "node tooling/checks/run-checks.mjs",
+    "check:language": "node tooling/checks/check-language.mjs",
     "check:json": "node tooling/checks/run-checks.mjs --json",
     "eval:validate": "node tooling/evals/validate-catalog.mjs",
     "eval:runs:validate": "node tooling/evals/validate-runs.mjs",

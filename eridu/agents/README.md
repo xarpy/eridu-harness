@@ -1,38 +1,32 @@
-# Agents canônicos — Eridu Harness
+# Canonical agents
 
-> Status: candidatos da Etapa 4; ainda não promovidos para adapters de host.  
-> Constituição: `../constitution.md`.
-> Contratos: `../contracts/`.
+> Status: candidates pending full behavioral promotion.
+> Constitution: `../constitution.md`.
+> Contracts: `../contracts/`.
 
-Composição: `../role-prompting.md`. Processo: `../development-process.md`. Skills: `../skills/catalog.md`.
+Composition is defined in `../role-prompting.md`, lifecycle in `../development-process.md`, skills in `../skills/catalog.md`, and security governance in `../security/`.
 
-Segurança: `../security/` define threat model, policy e permissions aplicáveis ao núcleo.
+## Purpose
 
-## Finalidade
+This directory contains the host-neutral definitions of Eridu's six professionals. Canonical agents do not contain discovery paths, concrete host tool names, or provider-specific subagent mechanisms. Adapters own those translations.
 
-Este diretório contém a definição canônica e independente de host dos seis profissionais do Eridu Harness. Os arquivos não usam paths de descoberta, nomes concretos de tools ou mecanismos de subagent. Essas traduções serão responsabilidade dos adapters.
+| ID | Name | Ownership |
+| --- | --- | --- |
+| `enki` | Enki | lifecycle, state, routing, and handoffs |
+| `mushdamma` | Mushdamma | architecture and trade-offs |
+| `kulla` | Kulla | scoped implementation and tests |
+| `shamash` | Shamash | independent review and verdict |
+| `gula` | Gula | diagnosis, focused correction, and recovery |
+| `nisaba` | Nisaba | documentation and knowledge traceability |
 
-## Agents
+## Interpretation rules
 
-| ID | Nome | Ownership |
-|---|---|---|
-| `enki` | Enki | ciclo, estado, roteamento e handoffs |
-| `mushdamma` | Mushdamma | arquitetura e trade-offs |
-| `kulla` | Kulla | implementação e testes |
-| `shamash` | Shamash | revisão independente e veredito |
-| `gula` | Gula | diagnóstico, correção focada e recuperação |
-| `nisaba` | Nisaba | documentação e Knowledge Base |
+- The constitution takes precedence over role files.
+- `required-capabilities` describes semantic capability; adapters map only capabilities the host actually provides.
+- Missing capability requires a visible fallback or blocker.
+- In coordinated sessions, specialists return handoff requests through Enki rather than invoking peers directly.
+- Contracts structure information without requiring raw JSON to be dumped into chat when equivalent state is maintained.
+- Persona is a lightweight identity and never changes ownership, safety, language policy, or evidence requirements.
+- Role prompts define authority; skills provide conditional procedures and are not loaded as one block.
 
-## Regras de interpretação
-
-- A constituição prevalece sobre estes arquivos.
-- `required-capabilities` descreve capacidade semântica; o adapter deve mapear apenas capacidades reais do host.
-- Ausência de capacidade exige fallback ou bloqueio explícito.
-- Em sessão coordenada, especialistas devolvem handoff requests a Enki; não chamam pares diretamente.
-- Os contratos estruturam informação, mas não precisam ser despejados integralmente no chat quando o host mantiver estado equivalente.
-- Persona é identidade leve; nunca altera ownership, segurança ou evidência.
-- Role prompts definem autoridade; skills fornecem procedimentos condicionais e não são carregadas em bloco.
-
-## Estado de promoção
-
-Os checks estáticos estão descritos em `checks.md`. Os evals mínimos estão em `evals.md`. A promoção depende de execução comportamental posterior; presença destes arquivos não prova conformidade.
+Static checks are documented in `checks.md` and behavioral cases in `evals.md`. File presence alone does not prove compliance.

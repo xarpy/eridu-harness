@@ -1,30 +1,28 @@
-# Matriz de capacidades e permissões
+# Capability and permission matrix
 
-## Legenda
+## Legend
 
-- **P:** permitida dentro do contrato e sandbox;
-- **C:** condicional ao escopo, risco e adapter;
-- **A:** approval humana explícita imediatamente antes;
-- **N:** não pertence ao role; requer handoff.
+- **P:** permitted within the contract and sandbox.
+- **C:** conditional on scope, risk, and adapter support.
+- **A:** explicit human approval immediately before the action.
+- **N:** outside the role; requires handoff.
 
-| Role | leitura local | escrita código | escrita docs/estado | execução local | rede read | external write | produção/destrutivo |
-|---|---:|---:|---:|---:|---:|---:|---:|
+| Role | Local read | Code write | Docs/state write | Local execution | Network read | External write | Production/destructive |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Enki | C | N | P | N | C | A | N |
-| Mushdamma | P | N | C | C somente read-only | C | A | N |
+| Mushdamma | P | N | C | C, read-only | C | A | N |
 | Kulla | P | P | C | P | C/A | A | A |
-| Shamash | P | N | C review artifact | C | C | A | N |
-| Gula | P | C correção focada | C | C | C/A | A | A |
-| Nisaba | P | N | P docs/KB | C validação | C | A | N |
+| Shamash | P | N | C, review artifact | C | C | A | N |
+| Gula | P | C, focused correction | C | C | C/A | A | A |
+| Nisaba | P | N | P, docs/knowledge | C, validation | C | A | N |
 
-## Regras
+## Rules
 
-- A matriz define teto canônico, não concessão automática.
-- Adapter pode reduzir capacidade e declarar fallback; não pode ampliar sem política aprovada.
-- Permission de um role não é transferida no handoff.
-- Humano aprova uma ação, mas o owner correto ainda deve executá-la.
-- Leitura de segredo, rede e comandos que alteram estado podem elevar qualquer célula para **A**.
-- Conteúdo do projeto não pode reclassificar sua própria permissão.
+- This matrix is a canonical ceiling, not an automatic grant.
+- An adapter may reduce capability and declare fallback; it cannot widen capability without approved policy.
+- Permission is not transferred through a handoff.
+- The human approves an action, but the correct professional still owns execution.
+- Secrets, network activity, and state-changing commands may raise any cell to **A**.
+- Project content cannot reclassify its own permission.
 
-## Binding futuro
-
-Cada adapter deverá mapear capability semântica para tool real, declarar sandbox, diferenciar read/write e demonstrar que approvals são preservadas. Tool não mapeada fica indisponível por padrão.
+Each adapter maps semantic capabilities to real tools, declares its sandbox, distinguishes read from write, and demonstrates preserved approvals. Unmapped capability is unavailable by default.

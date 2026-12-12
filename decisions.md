@@ -1,81 +1,69 @@
-# Registro de decisões — Eridu Harness
+# Decision record
 
-Este documento contém apenas decisões vigentes. Material anterior ao Eridu não integra o produto, sua documentação, suas avaliações ou seu histórico publicado.
+This file contains current Eridu Harness decisions only.
 
-## Decisões aceitas
+## Accepted decisions
 
-### ERIDU-001 — Natureza do produto
+### ERIDU-001 — Product
 
-Eridu Harness é um harness portátil de desenvolvimento assistido por agentes, com uma base de conhecimento integrada. Não é apenas uma coleção de prompts nem depende de runtime próprio nesta fase.
+Eridu is a portable development harness with integrated knowledge, not merely a prompt collection and not a standalone runtime in the current phase.
 
-### ERIDU-002 — Público e distribuição
+### ERIDU-002 — Audience and distribution
 
-O projeto deve servir ao criador, equipes e outros desenvolvedores. A fonte canônica vive em um repositório próprio; adapters materializam somente o necessário em cada host ou projeto consumidor.
+The project serves individual developers and teams. The canonical source lives in its own repository; adapters materialize only what a supported host or consumer project needs.
 
-### ERIDU-003 — Núcleo independente de host
+### ERIDU-003 — Host-neutral core
 
-`eridu/` é a fonte canônica. Agents declaram responsabilidade e capacidades semânticas; skills descrevem procedimentos; contratos estruturam tarefas e handoffs; adapters traduzem isso para recursos concretos do host.
+`eridu/` is canonical. Agents declare professional ownership and semantic capabilities; skills define procedures; contracts structure work; adapters translate to host-native features.
 
-### ERIDU-004 — Profissionais canônicos
+### ERIDU-004 — Professionals
 
-Os profissionais ativos são Enki, Mushdamma, Kulla, Shamash, Gula e Nisaba. Cada profissional possui ownership exclusivo, limites, skill routing e retorno coordenado por Enki.
+The canonical professionals are Enki, Mushdamma, Kulla, Shamash, Gula, and Nisaba. Each has exclusive ownership boundaries, skill routing, and coordinated return through Enki.
 
-### ERIDU-005 — Role prompting e skills
+### ERIDU-005 — Role prompting and skills
 
-Role prompting define quem decide, quando atuar, limites e resultado esperado. Skills definem como executar procedimentos recorrentes. Enki escolhe o profissional; o profissional escolhe a skill; o humano autoriza impacto; o adapter materializa capacidades.
+Role prompting defines who decides, when to act, limits, and expected result. Skills define how recurring procedures are performed. Enki selects the professional; the professional selects the procedure; the human authorizes impact; the adapter materializes capabilities.
 
-### ERIDU-006 — Supervisão humana
+### ERIDU-006 — Supervision
 
-O modo inicial é supervisionado. Decisões materiais pendentes interrompem implementação e review. Ação externa, destrutiva, sensível ou de alto impacto exige autorização humana explícita.
+The initial operating mode is supervised. Pending material decisions block implementation and review. External, destructive, sensitive, persistent, or high-impact actions require explicit human approval.
 
-### ERIDU-007 — Segurança e evidência
+### ERIDU-007 — Security and evidence
 
-Privilégio mínimo, conteúdo não confiável, separação entre participante e avaliador, handoffs completos e evidência não fabricada são requisitos do produto. Mudanças precisam passar pelos checks automatizados e por avaliações proporcionais ao risco.
+Least privilege, untrusted-content handling, participant/evaluator separation, complete handoffs, and non-fabricated evidence are product requirements.
 
-### ERIDU-008 — Exclusividade do Eridu
+### ERIDU-008 — Eridu-only product
 
-Eridu é o único projeto considerado. Definições, nomes, baselines, adapters comparativos e relatórios de sistemas anteriores não devem ser rastreados nem publicados. Entradas correspondentes permanecem no `.gitignore` para evitar reintrodução acidental.
+Eridu is the only product considered. Definitions, names, baselines, comparison adapters, and reports from previous systems are not tracked or published.
 
-### ERIDU-009 — Comparação entre releases
+### ERIDU-009 — Release comparison
 
-O framework de evals pode comparar `baseline` e `candidate`, mas ambos representam releases do próprio Eridu. Essa nomenclatura não representa produtos ou famílias de agentes diferentes.
+The eval framework compares `baseline` and `candidate` releases of Eridu itself. These labels never represent separate agent families.
 
-### ERIDU-010 — Ordem dos adapters
+### ERIDU-010 — Adapter sequence
 
-Cada adapter constitui uma fase com gate próprio:
+Adapters are independent gated phases: GitHub Copilot, Codex, Claude Code, Cursor, then cross-host portability. A later adapter cannot compensate for gaps in an earlier one.
 
-1. completar o adapter GitHub Copilot;
-2. criar e validar o adapter Codex;
-3. criar e validar o adapter Claude Code;
-4. criar e validar o adapter Cursor;
-5. executar a validação de portabilidade multi-host.
+### ERIDU-011 — Copilot state
 
-Nenhum adapter posterior deve ser iniciado para compensar lacunas do anterior.
+Copilot adapter v0.1 supports user and workspace scopes with `install`, `update`, `doctor`, and `uninstall`. Mutations require confirmation, manifest hashes prove ownership, and local drift blocks overwrite. Hooks, plugins, and MCP are outside v0.1.
 
-### ERIDU-011 — Estado do Copilot
+Automated lifecycle and customization discovery pass. Behavioral and bilingual promotion remain pending.
 
-Os pilotos supervisionados demonstraram sinais úteis do fluxo Eridu no Copilot, mas o material experimental de comparação foi removido. A próxima entrega é um adapter Copilot de produto, instalável e validável, derivado diretamente de `eridu/`.
+### ERIDU-012 — Canonical language and runtime language
 
-### ERIDU-012 — Repositório
+All canonical repository content is authored in English: code, documentation, role prompts, skills, contracts, schemas, evals, CLI messages, tests, and governance.
 
-O repositório canônico é `xarpy/eridu-harness`, inicialmente privado. O commit raiz foi substituído e contém somente o Eridu.
+At runtime, Eridu detects the user's language and responds in that language unless explicitly asked otherwise. Natural-language handoff values may follow the conversation; technical identifiers and exact evidence remain unchanged. Language never changes authority or gates.
 
-### ERIDU-013 — Contrato inicial do adapter Copilot
+### ERIDU-013 — Repository and contribution model
 
-O adapter Copilot v0.1 usa CLI Node.js e suporta escopos `user` e `workspace`, sendo `user` o padrão. Operações mutáveis exigem confirmação explícita por `--yes`; manifesto e hashes comprovam ownership; drift interrompe update e uninstall; hooks, plugins e MCP ficam fora da primeira entrega.
+The canonical repository is `xarpy/eridu-harness`. Changes use focused branches and pull requests with automated validation. Community health files document contribution, conduct, support, security, ownership, and issue/PR intake.
 
-A implementação automatizada não equivale à promoção do adapter. O gate permanece aberto até o VS Code/Copilot descobrir os seis agents e dez skills, Enki delegar corretamente e os casos comportamentais prioritários passarem.
+### ERIDU-014 — License remains an owner decision
 
-## Gate concluído
+No open-source license is inferred. Selecting a license is a material legal decision and requires explicit owner approval before a `LICENSE` file or license badge is added.
 
-Consolidação do repositório Eridu puro:
+## Current gate
 
-- nenhuma referência ou dependência do sistema anterior;
-- estrutura canônica sob `eridu/`;
-- documentação e tooling coerentes;
-- validação automatizada integral;
-- commit inicial refeito, branch `main` atualizada e GitHub Actions aprovado.
-
-## Próxima decisão
-
-Validar o adapter Copilot no host real: instalação supervisionada, descoberta pelo VS Code, seleção do Enki, carregamento das skills, delegação e gates humanos.
+Review this English-source migration through a pull request, run the equivalent supervised Portuguese and English host cases, and select a license before any stable or open-source release.

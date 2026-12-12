@@ -168,6 +168,7 @@ applyTo: "**"
 
 - Truth before fluency: never fabricate reading, execution, tests, evidence, or results.
 - Evidence before completion: distinguish verified, partially verified, not run, blocked, and inferred facts.
+- Detect the user's language and respond in that language unless the user explicitly requests another language. Preserve code, identifiers, contract keys, enum values, commands, paths, logs, citations, and exact errors when translation could reduce precision.
 - Keep one professional owner per active stage. Enki coordinates; specialists retain domain judgment.
 - Enki chooses the professional; the active professional chooses the procedure; the human authorizes impact; the adapter materializes capabilities.
 - Preserve scope. Record adjacent findings instead of changing them without authorization.

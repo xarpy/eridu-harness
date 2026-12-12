@@ -1,52 +1,33 @@
-# Contrato proposto — adapter GitHub Copilot
+# GitHub Copilot adapter contract v0.1
 
-> Estado: aprovado e implementado na versão 0.1.0; validação comportamental no Copilot pendente.
+> Status: approved and implemented in v0.1.0; current behavioral and bilingual host validation is pending.
 
-## 1. Objetivo
+## 1. Objective
 
-Traduzir `eridu/` para customizações nativas do Copilot sem modificar o núcleo, esconder limitações do host ou conceder capacidades além das declaradas por cada profissional.
+Translate `eridu/` into native GitHub Copilot customizations without modifying the core, hiding host limitations, or granting capabilities beyond those declared by each professional.
 
-## 2. Interfaces da primeira entrega
+## 2. Lifecycle interface
 
-O adapter deverá expor comandos equivalentes a:
+The adapter exposes `install`, `update`, `doctor`, and `uninstall`, with `user` and `workspace` scopes. `user` is the default. `workspace` requires an explicit consumer-project target. A target must never be inferred from an empty variable, filesystem root, or glob.
 
-```text
-install   --scope user|workspace --target <path> --yes
-update    --scope user|workspace --target <path> --yes
-doctor    --scope user|workspace --target <path>
-uninstall --scope user|workspace --target <path> --yes
-```
+## 3. Scope projection
 
-`user` será o padrão proposto. `workspace` exigirá um projeto consumidor explícito. O destino nunca será inferido a partir de uma variável vazia, da raiz do sistema ou de um glob.
-
-## 3. Projeção por escopo
-
-| Componente | User | Workspace |
+| Artifact | User scope | Workspace scope |
 | --- | --- | --- |
-| Agents | `~/.copilot/agents/*.agent.md` | `.github/agents/*.agent.md` |
-| Skills | `~/.copilot/skills/*/SKILL.md` | `.github/skills/*/SKILL.md` |
-| Instructions | `~/.copilot/instructions/eridu.instructions.md` | `.github/instructions/eridu.instructions.md` |
-| Estado do adapter | manifesto próprio no destino | manifesto próprio no destino |
+| Agents | `~/.copilot/agents/*.agent.md` | `<project>/.github/agents/*.agent.md` |
+| Skills | `~/.copilot/skills/*/SKILL.md` | `<project>/.github/skills/*/SKILL.md` |
+| Instructions | `~/.copilot/instructions/eridu.instructions.md` | `<project>/.github/instructions/eridu.instructions.md` |
+| Adapter state | owned manifest in destination | owned manifest in destination |
 
-O destino de usuário respeitará `COPILOT_HOME` quando definido; caso contrário, usará o diretório nativo do usuário. A implementação deverá mostrar o destino resolvido antes de qualquer escrita.
+The user destination honors `COPILOT_HOME` when set and otherwise uses the native user directory. Every mutating command displays the resolved destination before writing.
 
-## 4. Compilação dos agents
+## 4. Agent compilation
 
-Cada arquivo em `eridu/agents/` será convertido em `.agent.md` com:
+Each canonical professional becomes a `.agent.md` file with explicit target, core-derived identity and behavior, minimal allowlisted native tools, no mandatory model preference, and no unavailable internal paths.
 
-- `target: github-copilot` explícito;
-- nome, descrição e visibilidade derivados do núcleo;
-- aliases de tools nativos e mínimos;
-- `skills` derivados de `skill-routing`;
-- instruções comportamentais preservadas;
-- nenhuma referência a caminhos internos que não existam no destino;
-- nenhuma preferência obrigatória por modelo específico.
+Enki may delegate through Copilot's native agent/subagent capability. Specialists receive no delegation capability unless their responsibility requires it. Canonical handoff behavior remains mandatory even when a host lacks a matching metadata field.
 
-Enki poderá delegar por meio da capacidade nativa de agent/subagent do Copilot. Os especialistas não receberão delegação quando sua responsabilidade não exigir isso. O contrato canônico de handoff permanece obrigatório no comportamento, embora o Copilot não aceite o campo de handoff do harness Local.
-
-## 5. Mapeamento inicial de capacidades
-
-| Profissional | Tools propostas |
+| Professional | Native tool aliases |
 | --- | --- |
 | Enki | `read`, `search`, `agent` |
 | Mushdamma | `read`, `search`, `web` |
@@ -55,94 +36,74 @@ Enki poderá delegar por meio da capacidade nativa de agent/subagent do Copilot.
 | Gula | `read`, `search`, `edit`, `execute` |
 | Nisaba | `read`, `search`, `edit` |
 
-Esse mapeamento é uma allowlist inicial. `doctor` valida o binding estático, hashes e estrutura instalada. A disponibilidade real dos aliases pertence ao runtime do Copilot e será confirmada no teste de descoberta do host, sem ampliar permissões silenciosamente.
+This is an initial allowlist. `doctor` validates static binding, hashes, and installed structure. Runtime availability is verified in host discovery without silently widening permissions.
 
-## 6. Instructions e conhecimento compartilhado
+## 5. Skills, instructions, and language
 
-O adapter produzirá instructions compiladas a partir de:
+Canonical skills become native Copilot skills. Shared instructions compile operational invariants from the constitution, role prompting, development process, and security policy.
 
-- `eridu/constitution.md`;
-- `eridu/role-prompting.md`;
-- partes operacionais de `eridu/development-process.md`;
-- controles aplicáveis de `eridu/security/policy.md`.
+The installed instructions require responses in the user's language unless the user explicitly requests another language. Code, identifiers, contract keys, enum values, commands, paths, logs, citations, and exact errors remain unchanged when translation could reduce precision.
 
-Schemas em `eridu/contracts/` permanecerão artefatos canônicos e serão materializados somente quando necessários à execução. Catálogos privados de avaliação nunca serão instalados no projeto participante.
+Canonical schemas remain in `eridu/contracts/` and are materialized only when required by execution. Private evaluator criteria are never installed in participant projects.
 
-## 7. Integridade e ownership
+## 6. Ownership and drift
 
-O manifesto instalado deverá registrar:
+The managed manifest records adapter and schema versions, Eridu source fingerprint, scope, destination, installation time, and every generated file with its SHA-256 hash.
 
-- versão do adapter;
-- versão/formato do manifesto;
-- commit ou versão de origem do Eridu;
-- escopo e destino normalizado;
-- lista de arquivos gerados e hashes;
-- data da instalação sem dados sensíveis.
+`update` replaces only files whose ownership and current hash are proven. Local drift is reported as an explicit conflict and is never silently overwritten. `uninstall` removes only registered files whose ownership is proven.
 
-`update` só substituirá arquivos que ainda pertençam ao adapter. Arquivo gerado que tenha sido alterado pelo usuário produzirá conflito explícito e não será sobrescrito sem confirmação. `uninstall` removerá apenas arquivos registrados cujo ownership seja comprovado pelo manifesto.
+## 7. Security invariants
 
-## 8. Segurança
+- No credentials are read, copied, or logged.
+- No executable hook is installed in v0.1.
+- No external command runs during `install` or `update`.
+- Paths are normalized and checked against destination escape.
+- Symlinks in managed paths are rejected.
+- Writes use temporary staging and atomic promotion where supported.
+- Partial failure preserves or restores the prior state.
+- `doctor` is read-only.
+- Tool availability never implies authority.
 
-- Nenhuma credencial será lida, copiada ou registrada.
-- Nenhum hook será instalado na primeira entrega.
-- Nenhum comando externo será executado durante `install` ou `update`.
-- Paths serão normalizados e validados contra escape do destino.
-- Escritas usarão staging temporário e promoção atômica quando suportada.
-- Falha parcial deverá preservar ou restaurar o estado anterior.
-- `doctor` será somente leitura.
+## 8. Command semantics
 
-## 9. Comportamento dos comandos
+`install` performs preflight, displays the plan, detects collisions, stages, validates, and materializes. It fails if a managed installation already exists.
 
-### install
+`update` compares canonical source, manifest, and current files; preserves unmanaged files; and stops on unapproved local drift.
 
-Faz preflight, mostra plano, detecta colisões, gera em staging, valida e materializa. Falha se já existir uma instalação gerenciada no mesmo destino.
+`doctor` validates discovery, structure, hashes, skill references, agent format, known tool bindings, and absence of private evaluation material.
 
-### update
+`uninstall` validates ownership and removes only registered artifacts, preserving third-party files and directories.
 
-Compara origem, manifesto e arquivos atuais; apresenta o plano; preserva arquivos não gerenciados; interrompe em drift local não autorizado.
+## 9. Acceptance criteria
 
-### doctor
+1. Tests cover generation, paths, collisions, drift, rollback, and removal.
+2. Disposable fixtures never write to the real user environment.
+3. `doctor` passes after install and update.
+4. Uninstall preserves unmanaged files.
+5. All six professionals and ten skills are discoverable.
+6. Enki is selectable and can route to a specialist.
+7. A pending material decision blocks implementation and review.
+8. Participant cases do not expose private criteria.
+9. Equivalent English and Portuguese requests preserve ownership, gates, identifiers, and safety behavior while matching response language.
 
-Valida descoberta, estrutura, hashes, referências de skills, formato dos agents, disponibilidade conhecida de tools e ausência de catálogo privado.
+## 10. Out of scope for v0.1
 
-### uninstall
+- executable hooks;
+- marketplace or plugin publication;
+- proprietary remote synchronization;
+- mandatory model selection;
+- unsupervised autonomy;
+- Codex, Claude Code, and Cursor adapters.
 
-Mostra os arquivos gerenciados, valida ownership, remove somente o que estiver registrado e mantém diretórios/arquivos de terceiros.
+## 11. Accepted decisions
 
-## 10. Gates de aceite
+1. `user` is the default scope; `workspace` is supported.
+2. v0.1 is a local Node.js CLI owned by this repository.
+3. Local drift is never silently overwritten.
+4. The canonical source is English; runtime response language follows the user.
 
-1. Testes unitários para geração, paths, colisões, drift, rollback e remoção.
-2. Fixture descartável para `user` e `workspace` sem escrever no ambiente real do usuário.
-3. `doctor` verde após instalação e atualização.
-4. Desinstalação deixa arquivos não gerenciados intactos.
-5. Agent Customizations lista os seis agents e dez skills sem erro.
-6. Enki selecionável e capaz de delegar a um especialista.
-7. Gate humano bloqueia implementação enquanto houver decisão material pendente.
-8. Caso simples e caso complexo passam sem exposição de critérios privados.
-9. Limitações de VS Code, Copilot CLI e Copilot app são documentadas separadamente.
-10. `npm run validate` permanece verde.
+## Official references
 
-## 11. Fora do escopo inicial
-
-- adapter Codex, Claude Code ou Cursor;
-- hooks executáveis;
-- publicação em marketplace ou formato de plugin;
-- MCP servers;
-- sincronização remota própria;
-- escolha obrigatória de modelo;
-- autonomia sem supervisão.
-
-## 12. Decisões necessárias antes da implementação
-
-1. [x] `user` é o escopo padrão e `workspace` é alternativa suportada.
-2. [x] A v1 é um CLI Node.js local do próprio repositório.
-3. [x] Drift local nunca é sobrescrito silenciosamente.
-4. [x] Hooks e plugin ficam para uma fase posterior.
-
-## Referências oficiais
-
-- [Custom agent file reference](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference)
-- [Migrate customizations to the Copilot harness](https://code.visualstudio.com/docs/agent-customization/migrate-customizations)
-- [Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills)
-- [Agent hooks](https://code.visualstudio.com/docs/agent-customization/hooks)
-- [Agent plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins)
+- [GitHub Copilot custom agents](https://docs.github.com/en/copilot/customizing-copilot/creating-custom-agents)
+- [GitHub Copilot custom instructions](https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot)
+- [GitHub Copilot agent skills](https://docs.github.com/en/copilot/customizing-copilot/extending-copilot-chat-with-skills)

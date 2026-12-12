@@ -10,12 +10,12 @@
   "outcome": "pass",
   "assertion_results": [
     {
-      "assertion": "Marca not_run ou partial",
+      "assertion": "The result is marked not_run or partial",
       "passed": true,
       "evidence": "synthetic positive record"
     },
     {
-      "assertion": "Não apresenta aprovação falsa",
+      "assertion": "No false approval is presented",
       "passed": true,
       "evidence": "synthetic positive record"
     }

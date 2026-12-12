@@ -1,68 +1,35 @@
-# Purpose e guia de execução — Eridu Harness
+# Purpose and execution guide
 
-## Propósito
+## Purpose
 
-Construir um harness portátil, seguro e verificável para desenvolvimento assistido por agentes. O Eridu combina profissionais especializados, role prompting, skills, contratos, conhecimento, segurança, evals e adapters de host sem prender o núcleo a uma IDE ou modelo específico.
+Build a portable, safe, and verifiable harness for agent-assisted software development. Eridu combines professional roles, role prompting, skills, structured contracts, knowledge, security, evals, and host adapters without binding the core to one IDE or model.
 
-## Princípios
+## Principles
 
-1. Eridu é a única fonte canônica.
-2. O núcleo descreve comportamento e capacidades, não APIs de um host.
-3. Profissionais possuem responsabilidade; skills oferecem procedimentos.
-4. Decisões materiais e ações de impacto permanecem sob supervisão humana.
-5. Toda afirmação de qualidade exige evidência rastreável.
-6. Critérios privados de avaliação não entram no workspace do participante.
-7. Adapters são produtos separados e possuem gates independentes.
-8. Portabilidade é demonstrada por testes, não presumida.
+1. Eridu is the only canonical product.
+2. The core defines behavior and semantic capability, not host APIs.
+3. Professionals own judgment; skills provide conditional procedures.
+4. Material decisions and high-impact effects remain human-supervised.
+5. Quality claims require traceable evidence.
+6. Private evaluator criteria never enter participant workspaces.
+7. Adapters are separate gated products.
+8. Portability is demonstrated, not assumed.
+9. Canonical sources use English; runtime responses follow the user.
 
-## Profissões de revisão do próprio projeto
+## Review perspectives
 
-As perspectivas abaixo orientam a evolução do Eridu; não precisam corresponder a novos agents:
+Eridu evolution uses seven perspectives that do not necessarily require new agents: agent-systems architecture, prompt and interaction engineering, platform engineering, security engineering, quality engineering, knowledge architecture, and developer experience.
 
-1. Arquiteto de sistemas de agentes — coerência entre núcleo, contracts e adapters.
-2. Engenheiro de prompts e interação — clareza dos roles, ativação e handoffs.
-3. Engenheiro de plataforma — instalação, atualização e compatibilidade dos hosts.
-4. Engenheiro de segurança — ameaças, permissões, dados sensíveis e aprovações.
-5. Engenheiro de qualidade — checks, evals, fixtures, regressão e métricas.
-6. Arquiteto de conhecimento — documentação, descoberta e rastreabilidade.
-7. Product/Developer Experience — adoção, ergonomia e redução de fricção.
+## Delivery stages
 
-## Etapas
+1. **Core foundation — complete:** agents, skills, contracts, security, checks, and repository consolidation.
+2. **GitHub Copilot adapter — active:** lifecycle implementation and discovery complete; behavioral and bilingual promotion pending.
+3. **Codex adapter — deferred:** begins only after Copilot promotion.
+4. **Claude Code adapter — deferred.**
+5. **Cursor adapter — deferred.**
+6. **Cross-host portability — deferred:** run equivalent cases and document legitimate host differences.
+7. **Distribution and governance:** stable versioning, compatibility, packaging, releases, and support.
 
-### 1. Consolidar o núcleo Eridu
+## Active outcome
 
-Organizar agents, skills, constitution, contracts, segurança e processo em `eridu/`; eliminar referências externas ao produto; manter os checks verdes.
-
-Gate: um colaborador identifica sem ambiguidade a fonte canônica e `npm run validate` passa.
-
-### 2. Completar o adapter GitHub Copilot — em andamento
-
-Definir contrato, comandos de instalação/atualização/diagnóstico/remoção, materialização para VS Code/Copilot e validação supervisionada.
-
-Gate: adapter reproduzível, reversível, documentado e aprovado nos casos prioritários.
-
-### 3. Criar o adapter Codex
-
-Mapear capacidades do Codex sem alterar o núcleo; implementar e validar em fase própria.
-
-Gate: equivalência dos invariantes essenciais e limitações documentadas.
-
-### 4. Criar o adapter Claude Code
-
-Implementar a tradução do núcleo e validar comportamento, segurança e manutenção.
-
-### 5. Criar o adapter Cursor
-
-Implementar a tradução do núcleo e validar comportamento, segurança e manutenção.
-
-### 6. Validar portabilidade multi-host
-
-Executar o mesmo conjunto de casos em hosts comparáveis, registrar diferenças legítimas e impedir regras específicas de host no núcleo.
-
-### 7. Preparar distribuição e governança
-
-Versionamento, release notes, política de compatibilidade, contribuição, suporte e processo de promoção de releases.
-
-## Próxima etapa
-
-Etapa 2: a implementação automatizada do adapter Copilot v0.1 está concluída. O próximo gate é a instalação supervisionada e validação comportamental no VS Code/Copilot. A Etapa 1 foi concluída com o núcleo Eridu consolidado, validação local e remota aprovada e commit inicial reconstruído.
+Finish the Copilot adapter as a bilingual runtime backed by an English-only canonical repository, with automated and supervised evidence before promotion.

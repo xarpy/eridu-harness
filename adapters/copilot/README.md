@@ -1,50 +1,51 @@
-# Adapter GitHub Copilot
+# GitHub Copilot adapter
 
-> Status: adapter v0.1.0 implementado e validado localmente; validação comportamental no host pendente.
+> Status: adapter v0.1.0 is implemented and locally validated; current behavioral and bilingual host validation is pending.
 
-Este adapter materializa o núcleo host-neutral em formatos nativos do GitHub Copilot. Ele não altera os arquivos canônicos em `eridu/`.
+This adapter materializes the host-neutral Eridu core as native GitHub Copilot customizations. It never modifies canonical files under `eridu/`.
 
-## Escopos previstos
+## Scopes
 
-- `user` (padrão): instala customizações em `~/.copilot/` para reutilização entre projetos.
-- `workspace`: instala customizações em `.github/` no projeto consumidor para compartilhamento pela equipe.
+- `user` (default): installs reusable customizations in `~/.copilot/`.
+- `workspace`: installs team-shareable customizations in `.github/` of an explicit consumer project.
 
-O repositório Eridu continua sendo a fonte. O adapter gera uma projeção verificável e removível para o escopo escolhido.
+The Eridu repository remains the source of truth. The adapter produces a removable, hash-verified projection for the selected scope.
 
-## Estado das capacidades
+## Materialized capabilities
 
-- Custom agents: parte da primeira entrega.
-- Skills: parte da primeira entrega.
-- Instructions compartilhadas: parte da primeira entrega.
-- Diagnóstico e remoção segura: parte da primeira entrega.
-- Hooks: fase posterior, porque o recurso ainda está em preview e executa código.
-- Plugin/marketplace: opção de distribuição posterior; não é requisito da primeira entrega.
-- MCP: somente quando uma capacidade real exigir integração externa.
+- six native agent definitions;
+- ten native skill definitions;
+- shared governance and language instructions;
+- managed ownership manifest;
+- safe `install`, `update`, `doctor`, and `uninstall` lifecycle.
 
-Veja [contract.md](./contract.md) para o comportamento proposto e os gates.
+Hooks, marketplace packaging, and MCP integrations are separate future phases. They require their own capability and security decisions.
 
-## Uso
+## Commands
 
-Inspecione primeiro a ajuda:
-
-```bash
-npm run copilot -- --help
-```
-
-Instalação pessoal, reutilizável entre projetos:
+Personal installation:
 
 ```bash
 npm run copilot -- install --scope user --yes
 npm run copilot -- doctor --scope user
 ```
 
-Instalação em um projeto consumidor:
+Workspace installation:
 
 ```bash
-npm run copilot -- install --scope workspace --target /caminho/do/projeto --yes
-npm run copilot -- doctor --scope workspace --target /caminho/do/projeto
+npm run copilot -- install --scope workspace --target /path/to/project --yes
+npm run copilot -- doctor --scope workspace --target /path/to/project
 ```
 
-`--yes` confirma o alvo informado. Sem ele, operações mutáveis recusam a escrita e mostram o destino resolvido.
+Update and removal use the same scope and target arguments:
 
-Para testes automatizados, use `npm run copilot:test`. Eles operam somente em diretórios temporários.
+```bash
+npm run copilot -- update --scope user --yes
+npm run copilot -- uninstall --scope user --yes
+```
+
+`--yes` confirms the resolved destination. Without it, mutating operations refuse to write and display the target. `doctor` is read-only.
+
+Run `npm run copilot:test` for isolated lifecycle tests. Tests use temporary directories and do not write to the real user profile.
+
+See [contract.md](contract.md) for the full projection, ownership, and safety contract.

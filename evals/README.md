@@ -1,14 +1,12 @@
-# Avaliações do Eridu Harness
+# Eridu Harness evaluations
 
-Este diretório contém o catálogo comportamental, fixtures participantes, critérios privados e schema de resultados do Eridu.
+This directory contains the behavioral catalog, participant fixtures, private evaluator criteria, and run-result schema.
 
-## Modelo de comparação
+## Comparison model
 
-`baseline` identifica uma release estável do Eridu; `candidate` identifica a próxima release sob avaliação. Os dois lados devem usar o mesmo host, modelo, ambiente e número de repetições sempre que a comparação exigir equivalência.
+`baseline` identifies a stable Eridu release and `candidate` the release under evaluation. Comparable runs use the same host, model, environment, and repetition count when required.
 
-O participante recebe somente a fixture e instruções públicas. Critérios ocultos, evals adversariais e gabaritos permanecem no repositório do avaliador.
-
-## Comandos
+Participants receive only public fixtures and instructions. Hidden criteria, adversarial assertions, and expected answers remain evaluator-only.
 
 ```bash
 npm run eval:validate
@@ -16,4 +14,4 @@ npm run eval:runs:validate -- <run.json>
 npm run eval:compare -- <baseline.json> <candidate.json>
 ```
 
-Resultados sintéticos em `tooling/evals/testdata/` exercitam o tooling; não constituem evidência comportamental.
+Synthetic records in `tooling/evals/testdata/` test the tooling and are not behavioral evidence.

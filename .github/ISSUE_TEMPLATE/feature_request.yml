@@ -1,0 +1,44 @@
+name: Feature request
+description: Propose a focused improvement to Eridu Harness
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Describe the user or team need without prescribing the implementation first.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Core professionals and orchestration
+        - Skills
+        - Contracts
+        - Security
+        - Evaluations
+        - GitHub Copilot adapter
+        - Future adapter
+        - Documentation and developer experience
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Authority, security, and compatibility impact
+      description: Explain new capabilities, permissions, gates, external effects, or breaking changes.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

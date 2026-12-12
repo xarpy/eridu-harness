@@ -1,35 +1,31 @@
-# Catálogo mínimo de skills — Eridu Harness
+# Canonical skill catalog
 
-> Status: proposta da Etapa 5.  
-> Escopo: procedimentos canônicos e independentes de host.  
-> Regra: skills não possuem ownership; o profissional ativo continua responsável pela decisão.
+Skills are host-neutral procedures. They never own a decision; the active professional remains accountable.
 
-## Catálogo
+| Skill | Single purpose | Activate when | Do not activate when |
+| --- | --- | --- | --- |
+| `task-discovery` | turn an incomplete request into an executable task | objective, scope, or acceptance materially changes the work | the contract is already sufficient |
+| `plan-change` | produce an executable, verifiable sequence | dependencies, multiple steps, or ordering risk exist | the change is trivial and local |
+| `implement-scoped-change` | implement approved behavior with minimal diff and tests | editing is authorized and cause or solution is defined | cause is unknown or architecture is open |
+| `diagnose-with-evidence` | confirm root cause before prescribing | an observable symptom has unknown cause | the correction is already known |
+| `verify-result` | verify criteria and record evidence and gaps | before claiming completion or returning a deliverable | as a substitute for independent review |
+| `review-specification` | review a plan or specification before execution | ambiguity or design error can still be corrected before code | reviewing an implemented diff |
+| `review-quality` | independently review an executed artifact | policy requires a post-implementation verdict | author self-verification |
+| `structure-handoff` | transfer ownership without losing context | owner changes, review starts, or escalation occurs | progress within the same owner |
+| `model-threats` | model abuse, trust boundaries, and controls | sensitive data, permission, automation, or external systems create material exposure | ordinary change with no new trust boundary |
+| `review-security` | independently review security controls | risk or policy requires a security gate | general review without material security concern |
 
-| Skill | Propósito único | Ativar quando | Não ativar quando |
-|---|---|---|---|
-| `task-discovery` | transformar pedido incompleto em tarefa executável | objetivo, escopo ou aceite ainda mudam o trabalho | contrato já é suficiente |
-| `plan-change` | produzir sequência executável e verificável | mudança possui dependências, múltiplos passos ou risco de ordem | ajuste trivial e localizado |
-| `implement-scoped-change` | implementar mudança aprovada com diff mínimo e testes | owner possui autorização de edição e causa/solução estão definidas | causa desconhecida ou arquitetura em aberto |
-| `diagnose-with-evidence` | confirmar causa raiz antes de prescrever | há sintoma ou falha com causa desconhecida | correção já é conhecida |
-| `verify-result` | verificar critérios e registrar evidência/lacunas | antes de alegar conclusão ou devolver entrega | para substituir revisão independente |
-| `review-specification` | revisar plano/spec antes de execução | ambiguidade ou erro de design ainda pode ser corrigido antes do código | para revisar diff implementado |
-| `review-quality` | emitir revisão independente de artefato executado | policy pede veredito pós-implementação | autoverificação do autor |
-| `structure-handoff` | transferir ownership sem perder contexto | owner muda, revisão é aberta ou escalonamento ocorre | mero progresso dentro do mesmo owner |
-| `model-threats` | modelar abuso, trust boundaries e controles de uma mudança | dados sensíveis, permissões, automação ou sistema externo criam superfície material | mudança comum sem nova fronteira de confiança |
-| `review-security` | revisar controles de segurança de modo independente | risco/policy exige gate de segurança | review geral sem aspecto de segurança material |
+## Deliberate composition
 
-## Combinações deliberadas
+- Risks, assumptions, and unverified items belong to `verify-result`.
+- Acceptance criteria originate in `task-discovery`; `review-specification` evaluates an existing specification.
+- Owner self-verification uses `verify-result`; independent review uses `review-quality`.
+- Documentation-specific procedures remain with Nisaba until reuse justifies another skill.
 
-- riscos, suposições e itens não verificados pertencem a `verify-result`; uma skill separada duplicaria o momento de decisão;
-- critérios de aceite nascem em `task-discovery`, enquanto `review-specification` avalia a qualidade de uma spec já criada;
-- autoverificação usa `verify-result`; revisão independente usa `review-quality`;
-- procedimentos documentais específicos permanecem com Nisaba até demonstrarem reutilização suficiente para nova skill.
+## Typical routing
 
-## Roteamento por profissional
-
-| Profissional | Skills normalmente relevantes |
-|---|---|
+| Professional | Usually relevant skills |
+| --- | --- |
 | Enki | `task-discovery`, `structure-handoff`, `verify-result` |
 | Mushdamma | `task-discovery`, `plan-change`, `model-threats`, `verify-result`, `structure-handoff` |
 | Kulla | `plan-change`, `implement-scoped-change`, `verify-result`, `structure-handoff` |
@@ -37,12 +33,4 @@
 | Gula | `diagnose-with-evidence`, `verify-result`, `structure-handoff` |
 | Nisaba | `task-discovery`, `verify-result`, `structure-handoff` |
 
-As skills são carregadas apenas quando o gatilho se aplica. Esta tabela não significa carregamento automático de todas elas.
-
-## Convenções
-
-- nomes usam lowercase ASCII e hífen;
-- cada pasta contém somente o `SKILL.md` necessário nesta versão;
-- detalhes de host, tools concretas e UI ficam para adapters;
-- a constituição e os contratos continuam sendo as fontes de autoridade;
-- skills podem recomendar handoff, mas não convocam profissionais nem ampliam permissões.
+Load a skill only when its trigger applies. Names use lowercase ASCII and hyphens. Host tools and UI belong to adapters. Skills may recommend handoff but cannot invoke a professional or widen permission.

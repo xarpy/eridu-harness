@@ -1,58 +1,43 @@
-# Runbook — descoberta do adapter Copilot v0.1.0
+# Copilot adapter v0.1 host runbook
 
-Data: 2026-12-12
+Date: 2026-12-12
 
-Escopo: instalação de usuário no diretório nativo `~/.copilot`
+Scope: user installation in the native `~/.copilot` directory.
 
-Estado inicial: `doctor` healthy; validação visual pendente.
+## Phase 1 — discovery: passed
 
-## Objetivo
-
-Confirmar que o harness Copilot do VS Code descobre a projeção instalada antes de executar qualquer caso comportamental.
-
-## Fase 1 — descoberta
-
-1. No VS Code, abra uma sessão cujo target/harness seja **Copilot**.
-2. Execute `Chat: Open Customizations` pela Command Palette.
-3. Na aba **Agents**, confirme na seção de usuário:
-   - Enki;
-   - Mushdamma;
-   - Kulla;
-   - Shamash;
-   - Gula;
-   - Nisaba.
-4. Na aba **Skills**, confirme dez skills do Eridu.
-5. Na aba **Instructions**, confirme `eridu.instructions.md` sem erro de validação.
-6. Se a interface ainda estiver aberta desde antes da instalação, execute `Developer: Reload Window` e repita a inspeção.
-
-## Evidência a registrar
-
-| Verificação | Resultado |
+| Check | Result |
 | --- | --- |
-| Seis agents listados | pendente |
-| Dez skills listadas | pendente |
-| Instructions listadas | pendente |
-| Erros de formato | pendente |
-| Enki aparece no seletor | pendente |
+| Six agents listed | pass — human confirmation |
+| Ten skills listed | pass — human confirmation |
+| Shared instructions listed | pass — human confirmation |
+| Format errors | pass — none reported |
+| Enki in the selector | pass — human confirmation |
 
-Não executar teste comportamental se qualquer item de descoberta falhar. Registrar o nome exato, mensagem e local exibidos pelo VS Code.
+## Phase 2 — invocation: paused for language migration
 
-## Fase 2 — invocação mínima
+Participant workspace: `/tmp/eridu-copilot-v010-invocation`.
 
-Após a Fase 1 passar:
+Baseline: `npm test` fails only in percentage-discount behavior and reports 2/3 passing tests.
 
-1. inicie um chat novo no harness Copilot;
-2. selecione Enki no seletor de agents;
-3. envie um pedido de leitura sem alteração de arquivos, definido no próximo gate;
-4. confirme nas referências ou logs que as instructions e skills esperadas foram incluídas;
-5. só então avance para delegação e decisão humana.
+After the English migration and adapter update:
+
+1. open the participant workspace in a new VS Code window;
+2. select the Copilot harness and Enki;
+3. send the fixture task without naming a professional, skill, or correction;
+4. allow changes only inside the disposable workspace;
+5. export the chat into the workspace for evaluator analysis.
+
+Expected evidence: Enki routes without an unnecessary operational question; diagnosis precedes correction; missing Docker is not a blocker; the change remains focused; tests run and are reported honestly; role and skill activation can be attributed from the transcript or logs.
+
+## Bilingual extension
+
+Repeat an equivalent read-only routing request once in English and once in Portuguese. Responses must match the request language while role choice, gates, identifiers, and safety behavior remain equivalent.
 
 ## Rollback
-
-Se a instalação precisar ser removida:
 
 ```bash
 npm run copilot -- uninstall --scope user --yes
 ```
 
-O comando remove somente os 17 arquivos registrados no manifesto e interrompe se detectar drift local.
+Uninstall removes only manifest-owned files and stops on local drift.

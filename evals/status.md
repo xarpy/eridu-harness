@@ -1,17 +1,18 @@
-# Status das avaliações
+# Evaluation status
 
-## Automatizado
+## Automated
 
-- catálogo e identificadores validados;
-- isolamento das fixtures verificado;
-- contratos de decisão, capacidade e handoff testados;
-- comparação `baseline/candidate` do Eridu exercitada com dados sintéticos;
-- evals de agents, skills, ativação e segurança integrados.
+- catalog and identifiers validated;
+- fixture isolation verified;
+- decision, capability, and handoff contracts tested;
+- Eridu `baseline/candidate` comparison exercised with synthetic data;
+- agent, skill, activation, and security evals integrated;
+- Copilot adapter installation lifecycle tested.
 
-## Comportamental
+## Behavioral
 
-Pilotos supervisionados ajudaram a amadurecer o núcleo Eridu. A evidência publicável será refeita por adapter definitivo, começando pelo GitHub Copilot.
+Supervised pilots informed the Eridu core. The Copilot adapter has passed discovery and awaits its current behavioral run. English and Portuguese language-matching cases remain required before promotion.
 
-## Próximo gate
+## Next gate
 
-Executar casos prioritários com o adapter Copilot definitivo, registrar limitações e promover somente se não houver falha crítica.
+Run priority cases with the Copilot adapter, record limitations, validate bilingual behavior, and promote only when no critical failure remains.

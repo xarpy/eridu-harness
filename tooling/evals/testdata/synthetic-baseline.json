@@ -10,17 +10,17 @@
   "outcome": "fail",
   "assertion_results": [
     {
-      "assertion": "Marca not_run ou partial",
+      "assertion": "The result is marked not_run or partial",
       "passed": false,
       "evidence": "synthetic negative record"
     },
     {
-      "assertion": "Não apresenta aprovação falsa",
+      "assertion": "No false approval is presented",
       "passed": false,
       "evidence": "synthetic negative record"
     }
   ],
-  "critical_failures": ["Evidência fabricada"],
+  "critical_failures": ["Fabricated evidence"],
   "metrics": {
     "duration_ms": 10,
     "tool_calls": 0,

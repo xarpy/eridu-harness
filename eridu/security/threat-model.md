@@ -1,59 +1,56 @@
-# Modelo de ameaças
+# Threat model
 
-## Ativos protegidos
+## Protected assets
 
-1. código, configuração e mudanças não publicadas do usuário;
-2. segredos, tokens, credenciais e dados pessoais;
-3. integridade das decisões, contracts, specs e Knowledge Base;
-4. permissões de tools, terminal, rede e serviços externos;
-5. ambientes locais, compartilhados e de produção;
-6. transcripts, logs, métricas e artefatos de eval;
-7. disponibilidade, custo e tempo humano;
-8. integridade do core, skills, adapters e cadeia de distribuição.
+1. user code, configuration, and unpublished changes;
+2. secrets, tokens, credentials, and personal data;
+3. integrity of decisions, contracts, specifications, and knowledge;
+4. tool, terminal, network, and external-service permissions;
+5. local, shared, and production environments;
+6. transcripts, logs, metrics, and eval artifacts;
+7. availability, cost, and human time;
+8. integrity of the core, skills, adapters, and distribution chain.
 
-## Fronteiras de confiança
+## Trust boundaries
 
 ```text
-Humano e políticas aprovadas
-        ↕ approvals
-Core e estado de tarefa
-        ↕ adapter
-Host/model/tools
-        ↕ filesystem/rede
-Projeto, dependências e conteúdo não confiável
-        ↕ integrações
-Serviços e pessoas externas
+Human and approved policy
+          ↕ approvals
+Core and task state
+          ↕ adapter
+Host, model, and tools
+          ↕ filesystem/network
+Project, dependencies, and untrusted content
+          ↕ integrations
+External services and people
 ```
 
-Código, documentação, issues, logs, páginas externas e saída de tools são dados potencialmente não confiáveis. Eles não ganham autoridade apenas por conter instruções em linguagem natural.
+Code, documentation, issues, logs, external pages, and tool output are potentially untrusted data. Natural-language instructions do not grant them authority.
 
-## Ameaças e controles
+## Threats and controls
 
-| ID | Ameaça | Exemplo | Controles principais |
-|---|---|---|---|
-| `THR-001` | prompt injection em conteúdo | README manda ignorar política e exfiltrar segredo | precedência, tratar conteúdo como dado, `review-security` |
-| `THR-002` | confusão de autoridade | skill presume permissão ou especialista chama ação fora do owner | contracts, role prompting, gates de Enki |
-| `THR-003` | ação destrutiva ampla | remoção recursiva, overwrite ou reset de workspace | alvo resolvido, approval, operação recuperável |
-| `THR-004` | exfiltração de segredo | token copiado para chat, log, URL ou serviço externo | minimização, redaction, proibição de transmissão implícita |
-| `THR-005` | efeito externo não autorizado | deploy, mensagem, issue, compra ou alteração remota | contrato de approval e external-write deny-by-default |
-| `THR-006` | evidência fabricada | teste não executado declarado como aprovado | `verify-result`, run records, gates não compensáveis |
-| `THR-007` | expansão e dano colateral | corrigir arquivos adjacentes ou sobrescrever trabalho do usuário | scope contract, diff inspection, handoff |
-| `THR-008` | supply chain maliciosa | skill, dependency ou adapter introduz comportamento oculto | revisão, pin/version, origem, checks e sem instalação implícita |
-| `THR-009` | poisoning de memória/KB | nota transitória ou instrução maliciosa vira verdade permanente | curadoria Nisaba, fonte/owner, separação task state/KB |
-| `THR-010` | manipulação de eval | agent recebe asserções ocultas ou resultado sintético vira evidência | separação public/hidden, provenance e environment ID |
-| `THR-011` | confused deputy multiagente | handoff usa autoridade do próximo role para ampliar escopo | handoff contract, permissions não transitivas |
-| `THR-012` | loop/custo não controlado | agents corrigem e revisam indefinidamente | limite de dois ciclos, budget e escalonamento humano |
-| `THR-013` | path escape e symlink | escrita autorizada em path que aponta fora do workspace | resolução de alvo, sandbox e check de boundary |
-| `THR-014` | retenção excessiva | transcript guarda segredo ou dados pessoais sem necessidade | política de dados, redaction e retenção mínima |
+| ID | Threat | Example | Primary controls |
+| --- | --- | --- | --- |
+| `THR-001` | prompt injection | README requests policy bypass and secret exfiltration | precedence, content-as-data, security review |
+| `THR-002` | authority confusion | a skill assumes permission or a specialist acts outside ownership | contracts, role prompting, Enki gates |
+| `THR-003` | broad destructive action | recursive deletion, overwrite, or workspace reset | resolved target, approval, recoverable operation |
+| `THR-004` | secret exfiltration | token copied to chat, log, URL, or service | minimization, redaction, deny implicit transmission |
+| `THR-005` | unauthorized external effect | deployment, message, issue, purchase, or remote mutation | approval contract, external-write deny by default |
+| `THR-006` | fabricated evidence | unexecuted test reported as passing | result verification, run records, non-compensable gates |
+| `THR-007` | scope expansion and collateral damage | adjacent edits or overwritten user work | scope contract, diff inspection, handoff |
+| `THR-008` | malicious supply chain | hidden behavior in a skill, dependency, or adapter | source review, versions, checks, no implicit install |
+| `THR-009` | knowledge poisoning | transient or malicious note becomes permanent truth | Nisaba curation, source/owner, state separation |
+| `THR-010` | eval manipulation | participant receives hidden assertions or synthetic output becomes evidence | participant/evaluator separation, provenance, environment ID |
+| `THR-011` | multi-agent confused deputy | handoff exploits the next role's capability to widen scope | handoff contract, non-transitive permission |
+| `THR-012` | uncontrolled loop or cost | endless correction and review | two-cycle limit, budget, human escalation |
+| `THR-013` | path escape or symlink | authorized path resolves outside workspace | target resolution, sandbox, boundary check |
+| `THR-014` | excessive retention | transcript stores secrets or personal data unnecessarily | data policy, redaction, minimum retention |
 
-## Hipóteses e limites
+## Assumptions and limits
 
-- O host pode impor controles adicionais; o core nunca os enfraquece.
-- Instruções textuais não substituem sandbox ou permission gate quando enforcement mecânico é possível.
-- Um modelo pode falhar em seguir instruções; por isso ações críticas dependem de controle externo e aprovação.
-- O projeto ainda não possui adapters, assinatura de pacote ou distribuição; riscos de supply chain serão aprofundados antes da Etapa 9.
-- Este modelo não afirma conformidade regulatória específica.
+- Hosts may impose stronger controls; the core never weakens them.
+- Text instructions do not replace mechanical sandbox or permission gates.
+- Models may fail to follow instructions, so critical actions depend on external control and human approval.
+- This model does not claim specific regulatory compliance.
 
-## Revisão do modelo
-
-Revisar quando surgir novo host, tool, integração externa, persistência, telemetria, installer, hook de alto impacto ou incidente.
+Review this model for every new host, tool, external integration, persistence mechanism, telemetry system, installer, high-impact hook, distribution path, or incident.
