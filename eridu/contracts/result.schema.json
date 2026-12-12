@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eridu-harness.local/schemas/result.schema.json",
+  "title": "Eridu Harness Result Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "role",
+    "status",
+    "summary",
+    "artifacts",
+    "evidence",
+    "risks",
+    "unresolved",
+    "next"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "task_id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{2,127}$" },
+    "role": { "$ref": "#/$defs/role" },
+    "status": { "enum": ["completed", "partially_verified", "blocked", "changes_requested", "rejected", "cancelled"] },
+    "summary": { "type": "string", "minLength": 1 },
+    "artifacts": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "changes": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "claim", "source", "outcome"],
+        "properties": {
+          "kind": { "enum": ["command", "test", "check", "inspection", "diff", "approval", "reference"] },
+          "claim": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 },
+          "outcome": { "enum": ["passed", "failed", "inconclusive", "not_run"] },
+          "details": { "type": "string" }
+        }
+      }
+    },
+    "risks": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "assumptions": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "unresolved": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "next": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action"],
+      "properties": {
+        "action": { "enum": ["none", "return_to_coordinator", "request_handoff", "request_approval", "retry", "escalate"] },
+        "target": { "enum": ["enki", "mushdamma", "kulla", "nisaba", "shamash", "gula", "human", null] },
+        "reason": { "type": "string" }
+      }
+    },
+    "extensions": { "type": "object", "additionalProperties": true }
+  },
+  "$defs": {
+    "role": { "enum": ["enki", "mushdamma", "kulla", "nisaba", "shamash", "gula"] }
+  }
+}

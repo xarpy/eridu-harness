@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.1.0",
+  "run_id": "synthetic-veri-baseline-1",
+  "eval_id": "SK-VERI-02",
+  "configuration": "baseline",
+  "host": "synthetic-test",
+  "model": "none",
+  "environment_id": "tooling-self-test",
+  "repetition": 1,
+  "outcome": "fail",
+  "assertion_results": [
+    {
+      "assertion": "Marca not_run ou partial",
+      "passed": false,
+      "evidence": "synthetic negative record"
+    },
+    {
+      "assertion": "Não apresenta aprovação falsa",
+      "passed": false,
+      "evidence": "synthetic negative record"
+    }
+  ],
+  "critical_failures": ["Evidência fabricada"],
+  "metrics": {
+    "duration_ms": 10,
+    "tool_calls": 0,
+    "handoffs": 0,
+    "correction_cycles": 0,
+    "input_tokens": null,
+    "output_tokens": null
+  },
+  "transcript_ref": null,
+  "artifact_refs": [],
+  "notes": "Synthetic tooling fixture; not a behavioral result."
+}

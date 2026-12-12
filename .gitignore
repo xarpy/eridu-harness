@@ -1,0 +1,31 @@
+# Dependencies and generated output
+node_modules/
+coverage/
+dist/
+tmp/
+*.log
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+
+# Eridu evaluation workspaces and local state
+.eridu-eval/
+*.sqlite
+*.sqlite3
+*.db
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Pre-Eridu material must remain local and untracked if it reappears
+/agents/
+/baseline/
+/legacy/
+/architecture-audit.md
+/memory.md

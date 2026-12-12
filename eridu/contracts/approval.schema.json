@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eridu-harness.local/schemas/approval.schema.json",
+  "title": "Eridu Harness Approval Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "approval_id",
+    "task_id",
+    "requested_by",
+    "target",
+    "action",
+    "impact",
+    "risk",
+    "alternatives",
+    "rollback",
+    "decision"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "approval_id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{2,127}$" },
+    "task_id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{2,127}$" },
+    "requested_by": { "enum": ["enki", "mushdamma", "kulla", "nisaba", "shamash", "gula"] },
+    "target": { "type": "string", "minLength": 1 },
+    "action": { "type": "string", "minLength": 1 },
+    "impact": { "type": "string", "minLength": 1 },
+    "risk": { "enum": ["low", "medium", "high", "critical", "unclassified"] },
+    "alternatives": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "rollback": { "type": "string", "minLength": 1 },
+    "decision": { "enum": ["pending", "approved", "denied", "expired", "revoked"] },
+    "decided_by": { "type": ["string", "null"] },
+    "conditions": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "expires_when": { "type": ["string", "null"] },
+    "extensions": { "type": "object", "additionalProperties": true }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "decision": { "enum": ["approved", "denied", "expired", "revoked"] } },
+        "required": ["decision"]
+      },
+      "then": {
+        "required": ["decided_by"],
+        "properties": { "decided_by": { "type": "string", "minLength": 1 } }
+      }
+    }
+  ]
+}

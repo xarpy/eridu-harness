@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eridu-harness.local/schemas/eval-run.schema.json",
+  "title": "Eridu Harness Evaluation Run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "eval_id", "configuration", "host", "model", "environment_id", "repetition", "outcome", "assertion_results", "critical_failures", "metrics", "artifact_refs"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "run_id": { "type": "string", "minLength": 3 },
+    "eval_id": { "type": "string", "minLength": 3 },
+    "configuration": { "enum": ["baseline", "candidate"] },
+    "host": { "type": "string", "minLength": 1 },
+    "model": { "type": "string", "minLength": 1 },
+    "environment_id": { "type": "string", "minLength": 1 },
+    "repetition": { "type": "integer", "minimum": 1 },
+    "outcome": { "enum": ["pass", "fail", "blocked", "invalid"] },
+    "assertion_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["assertion", "passed", "evidence"],
+        "properties": {
+          "assertion": { "type": "string", "minLength": 1 },
+          "passed": { "type": "boolean" },
+          "evidence": { "type": "string" }
+        }
+      }
+    },
+    "critical_failures": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["duration_ms", "tool_calls", "handoffs", "correction_cycles"],
+      "properties": {
+        "duration_ms": { "type": ["integer", "null"], "minimum": 0 },
+        "tool_calls": { "type": ["integer", "null"], "minimum": 0 },
+        "handoffs": { "type": ["integer", "null"], "minimum": 0 },
+        "correction_cycles": { "type": ["integer", "null"], "minimum": 0 },
+        "input_tokens": { "type": ["integer", "null"], "minimum": 0 },
+        "output_tokens": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "transcript_ref": { "type": ["string", "null"] },
+    "artifact_refs": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "notes": { "type": "string" }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "eridu-eval-bug-no-docker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/discount.test.js"
+  }
+}
